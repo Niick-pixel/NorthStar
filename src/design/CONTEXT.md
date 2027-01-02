@@ -28,6 +28,7 @@ colour with meaning). Don't undo its rules.
 | Job | Read |
 |---|---|
 | Colours or a theme | `tokens.css`, `themes.css` |
+| Corner radii, control height, card heads, meaning tints | `tokens.css` scale, `radius.test.ts`, `components/ChoiceCards.tsx`; rules in `docs/DESIGN_RULES.md` (v0.66) |
 | A card, button or segmented control | `components/index.tsx`, `studio.css` |
 | Glass on a new floating piece | `lg/useGlass.ts`, `docs/DESIGN_RULES.md` rules 1–8 |
 | Pill stuck / switch motion | `liquidSwitch.ts`, `LiquidRow.tsx` |

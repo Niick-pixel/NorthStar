@@ -83,7 +83,7 @@ function Section({ title, sub, children, id }: { title: string; sub?: ReactNode;
   return (
     <Glass strong style={{ display: 'grid', gap: 12 }} id={id}>
       <div>
-        <h2 style={{ margin: 0, fontSize: 18 }}>{title}</h2>
+        <h2 className="card-h">{title}</h2>
         {sub && <p className="muted small" style={{ margin: '4px 0 0' }}>{sub}</p>}
       </div>
       {children}
@@ -129,7 +129,7 @@ function AppearancePanel() {
         <span className="theme-preview" style={{ background: sw[0] }}>
           <span className="theme-preview-glass" style={{ background: sw[1], borderColor: `${sw[3]}22` }}>
             <span style={{ display: 'block', margin: '10px 10px 6px', height: 6, width: '55%', borderRadius: 3, background: sw[3], opacity: .8 }} />
-            <span style={{ display: 'block', margin: '0 10px', height: 14, width: '38%', borderRadius: 7, background: sw[2] }} />
+            <span style={{ display: 'block', margin: '0 10px', height: 14, width: '38%', borderRadius: 999, background: sw[2] }} />
           </span>
         </span>
         <span className="theme-name">{p.name}{selected && <Pill tone="income">{t('set.inUse')}</Pill>}</span>

@@ -1,5 +1,19 @@
 # Northstar Economy: notes for Claude
 
+## v0.66: one design system (overrides older radius, height and title rules)
+
+- **Radii: one concentric scale** (`tokens.css`): `--r-window` 32 (dialogs, sheets) · `--r-card` 24 (cards, menus,
+  sidebar) · `--r-field` 18 (multi-line text) · `--r-inset` 16 (a box in a card, choice cards) · `--r-small` 12 (rows,
+  thumbnails, tooltips) · `--r-pill` (every control). Micro radii ≤ 6 px only on tiny marks. `radius.test.ts` fails
+  the build on anything else, and checks card − inset = window − card = 8 px.
+- **Controls are pills**, all `--ctl-h` 36 px tall (`--ctl-h-sm` 30 px for small buttons); a switch track's options
+  are 36 − 8 = 28 px. No rectangular multi-choice.
+- **One card head:** `.card-h` (and `.kpi-label`) is a 12 px small-caps label; the number below carries the weight.
+  Help is a round **?** (`InfoTip`) right after the label; a card's tools (↗ or ⋯) sit on the right.
+- **Colour with meaning:** `.tint-good` (green), `.tint-watch` (gold), `.tint-over` (crimson, only for a real over
+  or loss). A decision whose options need a sentence uses **`ChoiceCards`**: the chosen card is tinted by what it
+  means (the Payoff plan: the cheaper order is green).
+
 ## v0.65: nothing bounces (overrides the squash, stretch and overshoot described below)
 
 - **No control swells, squashes or wobbles.** Glass buttons, capsules and floating rows don't move under the

@@ -75,7 +75,7 @@ export default function BigBuys() {
             ))}
           </div>
           <Glass pad={18} className="bb-how">
-            <h2 className="card-h" style={{ margin: 0 }}>How it works</h2>
+            <h2 className="card-h">How it works</h2>
             <ol>
               <li><b>Its own fund.</b> Each big buy gets a fund inside the account you pick, so the money is set apart: it is not free to spend and not your emergency fund.</li>
               <li><b>Put money in.</b> From spending money it counts as saved this month. From another fund it is only moved, never counted twice.</li>

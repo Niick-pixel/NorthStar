@@ -106,7 +106,7 @@ export default function Wealth({ embedded }: { embedded?: boolean } = {}) {
 
       <div className="wealth-main">
         <Glass strong pad={16} className="wealth-chart">
-          <h2 className="card-h" style={{ margin: 0 }}>Month by month <span className="n">n {series.length}</span><InfoTip text="Green: what you owned at each month end. Orange: what you owed. The line is your net worth. Months with a statement balance use it; the others use the app's figure." /></h2>
+          <h2 className="card-h">Month by month <span className="n">n {series.length}</span><InfoTip text="Green: what you owned at each month end. Orange: what you owed. The line is your net worth. Months with a statement balance use it; the others use the app's figure." /></h2>
           {series.length < 2 ? <div className="ghost fill">Needs {2 - series.length} more month{series.length === 1 ? '' : 's'} of history to draw a trend.</div> : (
             <div className="chart-fill" role="img" aria-label={`Net worth by month: ${chart.map((c) => `${c.month} ${short(c['Net worth'])}`).join(', ')}`}>
               <ResponsiveContainer>
@@ -115,7 +115,7 @@ export default function Wealth({ embedded }: { embedded?: boolean } = {}) {
                   <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fill: axis, fontSize: 11 }} />
                   <YAxis tickFormatter={short} tickLine={false} axisLine={false} width={56} tick={{ fill: axis, fontSize: 11 }} />
                   <ReferenceLine y={0} stroke={axis} />
-                  <Tooltip formatter={(v: number) => formatMoney(Math.abs(v), 'CRC')} contentStyle={{ background: 'var(--solid-surface)', border: '1px solid var(--glass-border)', borderRadius: 12 }} cursor={{ fill: 'var(--accent-soft)' }} />
+                  <Tooltip formatter={(v: number) => formatMoney(Math.abs(v), 'CRC')} contentStyle={{ background: 'var(--solid-surface)', border: '1px solid var(--glass-border)', borderRadius: 'var(--r-small)' }} cursor={{ fill: 'var(--accent-soft)' }} />
                   <Bar dataKey="Own" stackId="a" fill={own} radius={[4, 4, 0, 0]} />
                   <Bar dataKey="Owe" stackId="a" fill={owe} radius={[0, 0, 4, 4]} />
                   <Line dataKey="Net worth" stroke={net} strokeWidth={2.5} dot={{ r: 3 }} />
@@ -126,7 +126,7 @@ export default function Wealth({ embedded }: { embedded?: boolean } = {}) {
         </Glass>
 
         <Glass strong pad={16} className="wealth-where">
-          <h2 className="card-h" style={{ margin: 0 }}>Where it is <InfoTip text="Your balances today, grouped. Tap a row to see or fix those accounts." /></h2>
+          <h2 className="card-h">Where it is <InfoTip text="Your balances today, grouped. Tap a row to see or fix those accounts." /></h2>
           <div className="scroll-box fill" style={{ display: 'grid', gap: 10, alignContent: 'start' }}>
             <span className="label">You own</span>
             {groups.map((g) => (

@@ -54,7 +54,7 @@ export default function Subscriptions() {
               )}
             </Glass>
             <Glass strong pad={16} className="rep-card sw-side">
-              <h2 className="card-h" style={{ margin: 0 }}>Renewing in the next 30 days</h2>
+              <h2 className="card-h">Renewing in the next 30 days</h2>
               {!sum.renewals.length ? <p className="small muted" style={{ margin: 0 }}>Nothing renews in the next 30 days.</p> : (
                 <ul className="sw-list">{sum.renewals.map((s) => (
                   <li key={s.key} className={off.has(s.key) ? 'idle' : ''}><span><b>{s.name}</b><br /><span className="small faint">{formatDateCR(s.next)} · {inDays(s.daysToNext)}{s.cadence === 'yearly' ? ' · yearly' : ''}</span></span><b className="money">{crc(s.priceCRC)}</b></li>))}</ul>

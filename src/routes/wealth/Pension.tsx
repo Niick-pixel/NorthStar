@@ -55,7 +55,7 @@ export default function Pension() {
         <div className="wx-page">
           {empty && (
             <Glass strong pad={20} className="rep-card">
-              <h2 className="card-h" style={{ margin: 0 }}>Start with your last statement</h2>
+              <h2 className="card-h">Start with your last statement</h2>
               <ul className="wx-list">
                 <li><b>FCL</b> (Fondo de Capitalización Laboral): your employer adds {pctText(FCL_RATE)} of your gross salary every month. You can take it out every {FCL_YEARS} years with the same employer, or when the job ends.</li>
                 <li><b>ROP</b> (Régimen Obligatorio de Pensiones): {pctText(ROP_RATE)} of your gross salary, from your employer and you together. It's paid at retirement.</li>
@@ -91,7 +91,7 @@ export default function Pension() {
 
           <div className="home-row">
             <Glass strong pad={16} className="rep-card span-8" aria-label="Your FCL">
-              <div className="wx-head"><h2 className="card-h" style={{ margin: 0 }}>Your FCL</h2><span className="small faint">{p.operator || 'Operator not set'}{p.startDate ? ` · with your employer since ${formatDateCR(p.startDate)}` : ''}</span></div>
+              <div className="wx-head"><h2 className="card-h">Your FCL</h2><span className="small faint">{p.operator || 'Operator not set'}{p.startDate ? ` · with your employer since ${formatDateCR(p.startDate)}` : ''}</span></div>
               <dl className="wx-dl">
                 <dt>On your statement ({asOf})</dt><dd className="money">{crc(p.fcl)}</dd>
                 <dt>Your employer added since ({s.sinceStatement} month{s.sinceStatement === 1 ? '' : 's'} × {crc(s.fclMonthly)})</dt><dd className="money">{crc(s.fcl.contributed)}</dd>
@@ -108,7 +108,7 @@ export default function Pension() {
               <p className="small faint" style={{ margin: 0 }}>If the job ends, the FCL can be taken out then, whatever the date. Leaving it doesn't cost anything.</p>
             </Glass>
             <Glass strong pad={16} className="rep-card span-4" aria-label="Cesantía">
-              <div className="wx-head"><h2 className="card-h" style={{ margin: 0 }}>Cesantía at your association</h2><Link className="link-sm" to="/accounts">Accounts</Link></div>
+              <div className="wx-head"><h2 className="card-h">Cesantía at your association</h2><Link className="link-sm" to="/accounts">Accounts</Link></div>
               {!assoc.length ? <p className="small muted" style={{ margin: 0 }}>No Asociación Solidarista accounts. If you have one, add it in Accounts as “Cesantía reserve” (and “Association savings plan” for the voluntary part).</p> : (
                 <div className="wx-rows">
                   {assoc.map(({ a, bal }) => (
@@ -122,7 +122,7 @@ export default function Pension() {
 
           <div className="home-row">
             <Glass strong pad={16} className="rep-card span-6" aria-label="Retirement">
-              <h2 className="card-h" style={{ margin: 0 }}>At retirement</h2>
+              <h2 className="card-h">At retirement</h2>
               {!s.retire ? <p className="small muted" style={{ margin: 0 }}>Add the year you were born to see what the ROP and your voluntary pension could hold at {p.retireAge}.</p> : (
                 <dl className="wx-dl">
                   <dt>Retirement age</dt><dd>{p.retireAge}, in {s.retire.year}</dd>
@@ -137,7 +137,7 @@ export default function Pension() {
               {s.retire && <p className="small faint" style={{ margin: 0 }}>Growth after inflation: {s.retire.real.toFixed(1)} % a year ({p.returnPct} % return − {p.inflationPct} % inflation). The ROP is paid as a monthly pension on top of the CCSS one (IVM), not all at once.</p>}
             </Glass>
             <Glass strong pad={16} className="rep-card span-6" aria-label="How this is worked out">
-              <h2 className="card-h" style={{ margin: 0 }}>These are estimates</h2>
+              <h2 className="card-h">These are estimates</h2>
               <p className="small muted" style={{ margin: 0 }}>Your operator's statement is the real number. This page starts from the balances you typed and adds what should have come in since, so it drifts the longer you wait: update it with each statement.</p>
               <details className="wx-how">
                 <summary className="small">How this is worked out</summary>

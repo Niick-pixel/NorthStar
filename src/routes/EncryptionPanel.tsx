@@ -25,7 +25,7 @@ export function EncryptionPanel() {
 
   return (
     <Glass strong style={{ display: 'grid', gap: 10 }} id="encryption">
-      <h2 style={{ margin: 0, fontSize: 18 }}>Encryption</h2>
+      <h2 className="card-h">Encryption</h2>
       {locked ? (
         <>
           <Pill tone="debt">Your data file is encrypted. Enter its password to open it on this device.</Pill>

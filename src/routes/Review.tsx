@@ -69,7 +69,7 @@ export default function Review() {
           </ol>
         </Glass>
         <Glass strong pad={20} style={{ display: 'grid', gap: 10, alignContent: 'start' }}>
-          <h2 className="card-h" style={{ margin: 0 }}>Next 15 days</h2>
+          <h2 className="card-h">Next 15 days</h2>
           <div className="small muted">Going out: <b className="money" style={{ color: 'var(--expense)' }}>{formatMoney(outNext, 'CRC')}</b></div>
           {next.length === 0 ? <p className="small muted" style={{ margin: 0 }}>Nothing scheduled. <Link to="/bills">Add your recurring bills</Link> to see them here.</p> : (
             <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 8 }}>

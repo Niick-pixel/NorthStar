@@ -483,7 +483,7 @@ function ForecastPanel() {
   const events = f.days.flatMap((d) => d.events);
   return (
     <Glass strong id="forecast" className="coach-panel" style={{ display: 'grid', gap: 8 }}>
-      <h2 className="card-h" style={{ margin: 0 }}>Next 60 days <InfoTip text={`Your everyday balance day by day: scheduled income, bills and savings, minus your usual ${crc(f.dailyVariable)}/day. The dashed line is your cushion.`} /></h2>
+      <h2 className="card-h">Next 60 days <InfoTip text={`Your everyday balance day by day: scheduled income, bills and savings, minus your usual ${crc(f.dailyVariable)}/day. The dashed line is your cushion.`} /></h2>
       <p className="small" style={{ margin: 0 }}>{f.firstBelowBuffer ? <>Drops under your cushion on <b>{formatDateCR(f.firstBelowBuffer.date).slice(0, 5)}</b>. </> : <>Stays above your cushion. </>}Lowest: <b className="money">{crc(f.min.balance)}</b> on {formatDateCR(f.min.date).slice(0, 5)}.</p>
       <div style={{ height: 170 }} role="img" aria-label={`Forecast balance; lowest ${crc(f.min.balance)} on ${f.min.date}.`}>
         <ResponsiveContainer>
@@ -495,7 +495,7 @@ function ForecastPanel() {
             <ReferenceLine y={buffer} stroke={acc} strokeDasharray="6 5" />
             <ReferenceLine y={0} stroke={exp} strokeOpacity={0.6} />
             <Tooltip content={({ active, payload }) => active && payload?.[0] ? (() => { const d = payload[0].payload as (typeof data)[number]; return (
-              <div className="glass glass-strong" style={{ padding: '8px 12px', borderRadius: 12, fontSize: 12 }}>
+              <div className="glass glass-strong" style={{ padding: '8px 12px', borderRadius: 'var(--r-small)', fontSize: 12 }}>
                 <b>{formatDateCR(d.date)}</b><div className="money">{fmt(d.balance)}</div>
                 {d.events.map((e, k) => <div key={k} className="small" style={{ color: e.amount < 0 ? 'var(--expense)' : 'var(--income)' }}>{e.label}: {fmt(e.amount)}</div>)}
               </div>); })() : null} />
@@ -531,7 +531,7 @@ function WantsPanel() {
   const left = (iso: string) => { const ms = Date.parse(iso) - now; if (ms <= 0) return 'ready to decide'; const h = Math.ceil(ms / 3_600_000); return h > 48 ? `${Math.ceil(h / 24)} days left` : `${h} h left`; };
   return (
     <Glass strong id="wants" className="coach-panel" style={{ display: 'grid', gap: 8 }}>
-      <h2 className="card-h" style={{ margin: 0 }}>Cooling-off <InfoTip text={`Want to buy something? Park it here first. From ${crc(p.coolingMin)} it waits ${p.coolingShortHours} h; from ${crc(p.coolingLong)} it waits ${p.coolingLongDays} days. Most wants fade.`} /></h2>
+      <h2 className="card-h">Cooling-off <InfoTip text={`Want to buy something? Park it here first. From ${crc(p.coolingMin)} it waits ${p.coolingShortHours} h; from ${crc(p.coolingLong)} it waits ${p.coolingLongDays} days. Most wants fade.`} /></h2>
       <form className="coach-inline" onSubmit={async (e) => { e.preventDefault(); if (name.trim() && amount) { await addWant({ name: name.trim(), amount }); setName(''); setRaw(''); } }}>
         <input className="input" aria-label="What do you want to buy" placeholder="What do you want to buy?" value={name} onChange={(e) => setName(e.target.value)} />
         <input className="input" aria-label="Price" placeholder="₡0" inputMode="decimal" style={{ maxWidth: 110 }} value={raw} onChange={(e) => setRaw(e.target.value)} />

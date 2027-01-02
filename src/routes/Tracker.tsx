@@ -112,7 +112,7 @@ function Overview() {
       <div className="budget-mid">
       <Glass strong pad={14} className="budget-chart">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-          <h2 className="card-h" style={{ margin: 0 }}>Monthly comparison <InfoTip text="For each month: what came in, what you planned to spend, and what you actually spent. Spending above the budget bar means that month went over." /></h2>
+          <h2 className="card-h">Monthly comparison <InfoTip text="For each month: what came in, what you planned to spend, and what you actually spent. Spending above the budget bar means that month went over." /></h2>
           <Segmented label="Period" value={String(span)} onChange={(v) => setSpan(Number(v))} options={[{ value: '3', label: '3 mo' }, { value: '6', label: '6 mo' }, { value: '12', label: '12 mo' }]} />
         </div>
         <div className="chart-fill" role="img" aria-label={`Income, budget and spending by month: ${chart.map((c) => `${c.month} income ${short(c.Income)}, budget ${short(c.Budget)}, spending ${short(c.Spending)}`).join('; ')}`}>
@@ -121,7 +121,7 @@ function Overview() {
               <CartesianGrid vertical={false} stroke={grid} />
               <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fill: axis, fontSize: 11 }} />
               <YAxis tickFormatter={short} tickLine={false} axisLine={false} width={56} tick={{ fill: axis, fontSize: 11 }} />
-              <Tooltip formatter={(v: number) => formatMoney(v, 'CRC')} contentStyle={{ background: 'var(--solid-surface)', border: '1px solid var(--glass-border)', borderRadius: 12 }} cursor={{ fill: 'var(--accent-soft)' }} />
+              <Tooltip formatter={(v: number) => formatMoney(v, 'CRC')} contentStyle={{ background: 'var(--solid-surface)', border: '1px solid var(--glass-border)', borderRadius: 'var(--r-small)' }} cursor={{ fill: 'var(--accent-soft)' }} />
               <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 11.5 }} align="right" verticalAlign="top" height={26} />
               <Bar dataKey="Income" fill={income} radius={[4, 4, 0, 0]} />
               <Bar dataKey="Budget" fill={budgetLine} radius={[4, 4, 0, 0]} />
@@ -181,7 +181,7 @@ function CategoriesTable({ months }: { months: string[] }) {
   return (
     <Glass strong pad={0} className="btable-card">
       <div className="btable-head">
-        <h2 className="card-h" style={{ margin: 0 }}>Categories <InfoTip text="Each row is one category. Month columns show what you spent (or saved, or earned). The bar shows how much of this month's budget is used; click the budget to change it. Trend is the same months as a line. The arrow opens its movements." /></h2>
+        <h2 className="card-h">Categories <InfoTip text="Each row is one category. Month columns show what you spent (or saved, or earned). The bar shows how much of this month's budget is used; click the budget to change it. Trend is the same months as a line. The arrow opens its movements." /></h2>
       </div>
       <div className="btable-wrap scroll-box">
         <table className="btable">

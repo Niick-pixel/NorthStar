@@ -111,7 +111,7 @@ export default function Windfall() {
         <div className="rq-page">
           <div className="wf-top">
             <Glass strong pad={16} className="rep-card">
-              <h2 className="card-h" style={{ margin: 0 }}>The money</h2>
+              <h2 className="card-h">The money</h2>
               {cands.length > 0 && (
                 <div className="wf-cands" role="radiogroup" aria-label="Money that came in">
                   {cands.slice(0, 4).map((c) => (
@@ -158,7 +158,7 @@ export default function Windfall() {
 
           <Glass strong pad={16} className="rep-card">
             <div className="rep-head">
-              <h2 className="card-h" style={{ margin: 0 }}>The split <InfoTip text="First the fun share is set apart, at your cap. Then cards and loans with interest get paid, highest rate first, then family loans. Then the cushion is filled up to your emergency-fund target (Settings), then your goals and big buys, soonest date first. Anything left after every need goes to the cushion, like the Coach's splitter. Change any line: the total never goes above the windfall." /></h2>
+              <h2 className="card-h">The split <InfoTip text="First the fun share is set apart, at your cap. Then cards and loans with interest get paid, highest rate first, then family loans. Then the cushion is filled up to your emergency-fund target (Settings), then your goals and big buys, soonest date first. Anything left after every need goes to the cushion, like the Coach's splitter. Change any line: the total never goes above the windfall." /></h2>
               <GlassBtn className="btn btn-sm btn-ghost" onClick={() => setLines(proposal)}>Back to the proposal</GlassBtn>
             </div>
             {amount <= 0 ? <p className="small muted" style={{ margin: 0 }}>No amount yet.</p> : (

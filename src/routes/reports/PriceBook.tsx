@@ -47,7 +47,7 @@ export default function PriceBook() {
 
           {few && (
             <Glass strong pad={16} className="rep-card">
-              <h2 className="card-h" style={{ margin: 0 }}>{book.itemised ? 'Add a few more itemised purchases' : 'Start your price book'}</h2>
+              <h2 className="card-h">{book.itemised ? 'Add a few more itemised purchases' : 'Start your price book'}</h2>
               <p className="small muted" style={{ margin: 0 }}>
                 When you add a purchase, tap <b>+ Add</b>, then <b>Break it down into items</b>, and give each item a name and its price
                 (rice, coffee, eggs 30…). Name the shop in the description. Every time you buy the same item again, its price lands here,

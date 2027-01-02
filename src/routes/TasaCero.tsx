@@ -87,7 +87,7 @@ function EndDates({ plans, start }: { plans: InstallmentPlan[]; start: string })
   return (
     <Glass pad={14} className="tc-steps" role="region" aria-label="When your cuotas end">
       <div className="tc-steps-main">
-        <h2 className="card-h" style={{ margin: 0 }}>When your cuotas end <InfoTip text="Each bar is the total of every Tasa Cero cuota charged that month. When a purchase's last cuota is charged, the next month's total drops by that much. Dollar purchases are counted at today's rate." /></h2>
+        <h2 className="card-h">When your cuotas end <InfoTip text="Each bar is the total of every Tasa Cero cuota charged that month. When a purchase's last cuota is charged, the next month's total drops by that much. Dollar purchases are counted at today's rate." /></h2>
         <p className="small" style={{ margin: 0 }}>{stepDownSentence(t, year)}</p>
         <div className="tc-steps-bars" role="img" aria-label={t.months.map((m) => `${monthWords(m.month, year)} ${crc0(m.total)}${m.ending.length ? `, last cuota of ${m.ending.map((e) => e.description).join(', ')}` : ''}`).join('; ')}>
           {t.months.map((m, k) => (

@@ -41,7 +41,7 @@ export function CardsWidget({ compact }: { compact?: boolean }) {
     <Glass strong pad={compact ? 0 : 20} style={{ display: 'grid', gap: 12, background: compact ? 'transparent' : undefined, border: compact ? 0 : undefined, boxShadow: compact ? 'none' : undefined }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, flexWrap: 'wrap' }}>
         <div>
-          <h2 className="card-h" style={{ margin: 0 }}>Credit cards <InfoTip text="What you owe on all your cards together, from your last balance check-in plus anything logged on the cards since. Paying a card moves money from checking to the card: it lowers the debt and isn't counted as spending again (the purchases already were)." /></h2>
+          <h2 className="card-h">Credit cards <InfoTip text="What you owe on all your cards together, from your last balance check-in plus anything logged on the cards since. Paying a card moves money from checking to the card: it lowers the debt and isn't counted as spending again (the purchases already were)." /></h2>
           <div className="money" style={{ fontSize: compact ? 24 : 30, fontWeight: 780, color: 'var(--debt)' }}>{formatMoney(s.totalOwedCRC, 'CRC')}</div>
           <div className="small muted">owed on {s.cards.length} card{s.cards.length > 1 ? 's' : ''}{s.utilization !== undefined ? ` · ${Math.round(s.utilization * 100)}% of limits used` : ''}</div>
         </div>

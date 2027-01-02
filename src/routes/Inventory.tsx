@@ -318,7 +318,7 @@ export default function Inventory({ view = 'products' }: { view?: 'products' | '
         </Glass>
 
         <Glass strong pad={14} className="inv-sales">
-          <h2 className="card-h" style={{ margin: 0 }}>Latest sales <span className="n">n {saleRows.length}</span></h2>
+          <h2 className="card-h">Latest sales <span className="n">n {saleRows.length}</span></h2>
           {saleRows.length === 0 ? <p className="small muted" style={{ margin: 0 }}>No sales yet. Tap Sell on a product, or Add → Sale.</p> : (
             <div className="scroll-box fill" tabIndex={0} aria-label="Latest sales">
               {saleRows.slice(0, 60).map((r) => (

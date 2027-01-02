@@ -127,7 +127,7 @@ export default function Warranties() {
 
           <div className="home-row">
             <Glass strong pad={16} className="rep-card span-8" aria-label="Everything you bought">
-              <div className="wx-head"><h2 className="card-h" style={{ margin: 0 }}>Everything with a receipt</h2><span className="small faint">Still covered first, ending soonest first</span></div>
+              <div className="wx-head"><h2 className="card-h">Everything with a receipt</h2><span className="small faint">Still covered first, ending soonest first</span></div>
               {!rows.length ? <p className="small muted" style={{ margin: 0 }}>Nothing yet. Add the laptop, the fridge or the phone: when you bought it, how long the warranty lasts, and a photo of the receipt.</p> : (
                 <div className="wr-rows" role="table" aria-label="Warranties">
                   <div className="wr-row wr-headrow" role="row"><span role="columnheader">Receipt</span><span role="columnheader">Item</span><span role="columnheader">Bought</span><span role="columnheader" className="r">Price</span><span role="columnheader">Warranty ends</span><span role="columnheader" /></div>
@@ -136,7 +136,7 @@ export default function Warranties() {
               )}
             </Glass>
             <Glass strong pad={16} className="rep-card span-4" aria-label="Ending soon">
-              <h2 className="card-h" style={{ margin: 0 }}>Ending soon</h2>
+              <h2 className="card-h">Ending soon</h2>
               {!soon.length ? <p className="small muted" style={{ margin: 0 }}>No warranty ends in the next 30 days.</p> : (
                 <ul className="wr-soon">{soon.map((w) => <li key={w.id}><span><b>{w.item}</b>: warranty {endText(w.status)}<br /><span className="small faint">Last day {formatDateCR(w.status.end)}{w.shop ? ` · ${w.shop}` : ''}</span></span><GlassBtn className="btn btn-sm btn-ghost" onClick={() => setView(w)}>Receipt</GlassBtn></li>)}</ul>
               )}

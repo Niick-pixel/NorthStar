@@ -311,7 +311,7 @@ a.lg-card:hover { transform: translateY(-1px); }
 }
 /* While it moves the lens rides over the labels, so the words bend and magnify under it. */
 .lq-row.lifted > :is(.lq-thumb, .lg-thumb) { z-index: 2; }
-.segmented.lq-row > .lq-thumb { border-radius: calc(var(--r-group) - 3px); }
+.segmented.lq-row > .lq-thumb { border-radius: var(--r-pill); }
 
 /* Content rows: at rest a raised pill (not glass); moving, the kit's clear lens. */
 .lq-row > .lq-thumb { background: var(--bg-raised); box-shadow: 0 1px 2px rgb(var(--shadow-rgb) / .14), 0 4px 12px -5px rgb(var(--shadow-rgb) / .3), inset 0 0 0 .5px rgb(var(--shadow-rgb) / .08); }
@@ -379,3 +379,9 @@ a.lg-card:hover { transform: translateY(-1px); }
 .btn:not(.lg) { transition: background-color .15s, color .15s, box-shadow .15s, filter .12s; }
 .btn:not(.lg):not(:disabled):active { transform: none; filter: brightness(.93); }
 :root[data-theme="dark"] .btn:not(.lg):not(:disabled):active { filter: brightness(1.12); }
+
+/* v0.66 Radii: card glass uses the app's card radius (the kit's default is 28px), and a box inside a card is
+   concentric with it (--r-inset), not the kit's calc. Multi-line fields are rounded rectangles, not pills. */
+.lg-card { --r: var(--r-card); }
+.lg-inset { border-radius: var(--r-inset) !important; }
+textarea, textarea.input { border-radius: var(--r-field); }

@@ -91,7 +91,7 @@ export function CommandPalette({ pages }: { pages: { to: string; label: string; 
         {results.length === 0 && <li className="muted small" style={{ padding: 10 }}>{t('palette.none', { q })}</li>}
         {results.map((c, i) => (
           <li key={c.id} id={`cmd-${c.id}`} data-i={i} role="option" aria-selected={i === sel} onMouseEnter={() => setSel(i)} onClick={c.run}
-            style={{ padding: '10px 12px', borderRadius: 10, cursor: 'pointer', display: 'flex', justifyContent: 'space-between', background: i === sel ? 'var(--accent-soft)' : undefined }}>
+            style={{ padding: '10px 12px', borderRadius: 'var(--r-small)', cursor: 'pointer', display: 'flex', justifyContent: 'space-between', background: i === sel ? 'var(--accent-soft)' : undefined }}>
             <span>{c.label}</span>{c.hint && <kbd className="small muted">{c.hint}</kbd>}
           </li>
         ))}

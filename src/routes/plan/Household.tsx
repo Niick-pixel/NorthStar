@@ -53,7 +53,7 @@ export default function Household() {
     <div className="page-stack">
       <PageHeader title="Household" sub="Two people, one set of money: who spent what, extension cards, and a fair split of shared costs." />
       <Glass strong pad={20} className="rep-card hh-intro">
-        <h2 className="card-h" style={{ margin: 0 }}>Turn on Household</h2>
+        <h2 className="card-h">Turn on Household</h2>
         <ul className="hh-list">
           <li><b>Extension cards.</b> Add the extra card’s last 4 digits under your card (Accounts, or Debts → Cards). Its alerts land on the same card and count as its holder’s.</li>
           <li><b>Who, on every movement.</b> Yours, theirs or shared: filled in from the card, the account, or the phone it was added on.</li>
@@ -96,11 +96,11 @@ export default function Household() {
 
           <div className="home-row">
             <Glass strong pad={16} className="rep-card span-8" aria-label="Where it went">
-              <div className="head"><h2 className="card-h" style={{ margin: 0 }}>Where it went</h2><Link className="link-sm" to="/transactions">Movements</Link></div>
+              <div className="head"><h2 className="card-h">Where it went</h2><Link className="link-sm" to="/transactions">Movements</Link></div>
               <PersonCats spend={spend} name={name} month={month} cat={(id) => l.category.get(id)?.name ?? 'Other'} />
             </Glass>
             <Glass strong pad={16} className="rep-card span-4" aria-label="Settle-up">
-              <h2 className="card-h" style={{ margin: 0 }}>Settle-up · {MONTH[Number(month.slice(5)) - 1]}</h2>
+              <h2 className="card-h">Settle-up · {MONTH[Number(month.slice(5)) - 1]}</h2>
               <dl className="hh-dl">
                 <dt>Shared costs</dt><dd className="money">{crc(settle.shared)}</dd>
                 <dt>Your part</dt><dd className="money">{crc(settle.owes.mine)}</dd>
@@ -118,7 +118,7 @@ export default function Household() {
 
           <div className="home-row">
             <Glass strong pad={16} className="rep-card span-6" aria-label="Extension cards">
-              <h2 className="card-h" style={{ margin: 0 }}>Extension cards</h2>
+              <h2 className="card-h">Extension cards</h2>
               {extras.length === 0 ? <p className="small muted" style={{ margin: 0 }}>None yet. Open a card in <Link to="/accounts">Accounts</Link> or <Link to="/debts">Debts → Cards</Link> and add “Extension card”.</p> : (
                 <div className="hh-rows">
                   {extras.flatMap((a) => a.extraCards!.map((c) => {
@@ -138,7 +138,7 @@ export default function Household() {
               )}
             </Glass>
             <Glass strong pad={16} className="rep-card span-6" aria-label="Settings">
-              <h2 className="card-h" style={{ margin: 0 }}>How you split</h2>
+              <h2 className="card-h">How you split</h2>
               <div className="hh-row">
                 <div className="field" style={{ minWidth: 160 }}><label htmlFor="hh-n2">Partner’s name</label><input id="hh-n2" className="input" placeholder="Partner" value={h.partnerName} onChange={(e) => void setH({ ...h, partnerName: e.target.value })} /></div>
                 <div className="field" style={{ minWidth: 150 }}><label htmlFor="hh-share">Your share of shared costs</label>
