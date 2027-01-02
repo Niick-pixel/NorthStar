@@ -104,7 +104,6 @@ export const en = {
   "sync.saving": "Saving…",
   "sync.saved": "Saved {ago}",
 
-  "shell.askCoach": "Ask Coach",
   "shell.next": "Next:",
   "shell.todayLc": "today",
   "shell.tomorrowLc": "tomorrow",

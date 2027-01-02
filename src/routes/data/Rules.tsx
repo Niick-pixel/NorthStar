@@ -1,10 +1,13 @@
+import { useOpenParam } from '../../app/openParam';
+import { ItemMenu } from '../../design/components/ItemMenu';
+import { offerUndo } from '../../app/undo';
 /**
  * Rules (v0.43): "when a movement looks like this, do that". Rules run top to bottom on statement
  * imports and bank alerts, and on past movements when you ask — always with a preview first.
  */
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowUp, Pencil, Plus, Trash2, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Plus, X } from 'lucide-react';
 import { useLedger } from '../../app/data';
 import { usePref } from '../../app/prefs';
 import { Glass, Pill, Segmented } from '../../design/components';
@@ -28,6 +31,7 @@ export default function Rules() {
   const l = useLedger();
   const [rules, setRules] = usePref('userRules');
   const [edit, setEdit] = useState<UserRule | null>(null);
+  useOpenParam(rules, (r) => r.id, setEdit);
   const [preview, setPreview] = useState<{ rules: UserRule[]; title: string } | null>(null);
   const [toast, setToast] = useState('');
   const names = { account: (id: string) => l.account.get(id)?.name ?? '?', category: (id: string) => l.category.get(id)?.name ?? '?' };
@@ -69,8 +73,7 @@ export default function Rules() {
                       <label className="dq-switch"><input type="checkbox" checked={r.active} onChange={(e) => void setRules(rules.map((x) => (x.id === r.id ? { ...x, active: e.target.checked } : x)))} aria-label={`${r.name} on`} /></label>
                       <button className="icon-btn" disabled={i === 0} aria-label="Move up" onClick={() => move(i, -1)}><ArrowUp size={15} /></button>
                       <button className="icon-btn" disabled={i === rules.length - 1} aria-label="Move down" onClick={() => move(i, 1)}><ArrowDown size={15} /></button>
-                      <button className="icon-btn" aria-label={`Edit ${r.name}`} onClick={() => setEdit(r)}><Pencil size={15} /></button>
-                      <button className="icon-btn" aria-label={`Delete ${r.name}`} onClick={() => { if (confirm(`Delete the rule “${r.name}”? Movements it already changed stay as they are.`)) void setRules(rules.filter((x) => x.id !== r.id)); }}><Trash2 size={15} /></button>
+                      <ItemMenu name={r.name} onEdit={() => setEdit(r)} onRemove={async () => { const before = rules; await setRules(rules.filter((x) => x.id !== r.id)); offerUndo(`Removed the rule “${r.name}”`, () => setRules(before)); }} />
                     </span>
                   </li>
                 ))}

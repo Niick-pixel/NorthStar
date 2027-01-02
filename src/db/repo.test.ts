@@ -146,3 +146,21 @@ describe('autoFixDebtPayments', () => {
     expect(await autoFixDebtPayments(d)).toBe(0);
   });
 });
+
+describe('undoSince (Remove + Undo)', () => {
+  it('puts back every record a removal changed, newest first', async () => {
+    const { saveGoal, savePot, lastAuditId, undoSince } = await import('./repo');
+    const now = Date.now();
+    const goal = { id: 'g1', name: 'Fictional laptop', currency: 'CRC' as const, target: 500_000_00, archived: false, bigBuy: true, potId: 'p1', createdAt: now, updatedAt: now };
+    await saveGoal(goal, d);
+    const pot = { id: 'p1', accountId: 'acc1', name: 'Laptop', owner: 'mine' as const, archived: false, createdAt: now, updatedAt: now };
+    await savePot(pot as never, d);
+    const mark = await lastAuditId(d);
+    await saveGoal({ ...goal, archived: true }, d);
+    await savePot({ ...pot, archived: true } as never, d);
+    expect((await d.goals.get('g1'))?.archived).toBe(true);
+    await undoSince(mark, d);
+    expect((await d.goals.get('g1'))?.archived).toBe(false);
+    expect((await d.pots.get('p1'))?.archived).toBe(false);
+  });
+});

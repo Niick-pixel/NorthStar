@@ -60,7 +60,7 @@ export function GlassPill({ group, className, radius = 999 }: { group: string; c
   const ref = useRef<HTMLSpanElement>(null);
   const t: Transition = document.documentElement.getAttribute('data-motion') === 'off' ? { duration: 0 }
     : appMotion === 'quick' ? { type: 'spring', stiffness: 520, damping: 34 }
-    : { type: 'spring', stiffness: 260, damping: 30, mass: 0.9 };
+    : { type: 'spring', stiffness: 260, damping: 31, mass: 0.9 };
   // While it travels it turns to clear, lifted glass (data-moving, glass.css).
   const moving = (on: boolean) => { if (ref.current) { if (on) ref.current.dataset.moving = ''; else delete ref.current.dataset.moving; } };
   return <motion.span ref={ref} layoutId={`pill-${group}`} className={className} style={{ borderRadius: radius }} transition={t} aria-hidden
@@ -142,16 +142,16 @@ export function GlassBackdrop() {
 }
 
 /**
- * How a piece of glass arrives (v0.57): it drops in squashed and springs to shape, overshooting a touch, like a
- * drop of water landing; its refraction bends in at the same time (useGlass `appear`). `from` says where it comes
- * from (a menu from the bar above it, the Today drawer from the edge). Animations off: it is just there.
+ * How a piece of glass arrives: it glides in from where it belongs (a menu from the bar above it, the Today drawer
+ * from the edge) while its refraction bends in (useGlass `appear`). v0.65: no squash and no overshoot: the scale is
+ * a uniform 0.97 at most and the spring is critically damped. Animations off: it is just there.
  */
 export function glassArrive(from: { x?: number; y?: number; scaleX?: number; scaleY?: number }) {
   if (typeof document !== 'undefined' && (document.documentElement.getAttribute('data-motion') === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches)) {
     return { initial: false as const, animate: { x: 0, y: 0, scaleX: 1, scaleY: 1 } };
   }
   return {
-    initial: { x: 0, y: 0, scaleX: 1, scaleY: 1, ...from },
-    animate: { x: 0, y: 0, scaleX: 1, scaleY: 1, transition: { type: 'spring' as const, stiffness: 430, damping: 22, mass: 0.75 } },
+    initial: { x: from.x ?? 0, y: from.y ?? 0, scaleX: 0.97, scaleY: 0.97 },
+    animate: { x: 0, y: 0, scaleX: 1, scaleY: 1, transition: { type: 'spring' as const, stiffness: 430, damping: 36, mass: 0.75 } },
   };
 }

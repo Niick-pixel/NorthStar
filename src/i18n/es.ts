@@ -105,7 +105,6 @@ export const es: Record<Key, string> = {
   "sync.saving": "Guardando…",
   "sync.saved": "Guardado {ago}",
 
-  "shell.askCoach": "Preguntar al Coach",
   "shell.next": "Próximo:",
   "shell.todayLc": "hoy",
   "shell.tomorrowLc": "mañana",

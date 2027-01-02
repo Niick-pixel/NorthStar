@@ -1,3 +1,5 @@
+import { useOpenParam } from '../app/openParam';
+import { ItemMenu } from '../design/components/ItemMenu';
 import { RepairBanner } from './RepairBanner';
 import { peopleSummary } from '../domain/people';
 import { isPersonDebt } from '../domain/rules';
@@ -37,6 +39,7 @@ export default function Debts() {
   const today = todayISO();
   const avgIncome = useAvgIncome();
   const [sheet, setSheet] = useState<SheetState>(null);
+  useOpenParam(l.debts, (d) => d.id, (debt) => setSheet({ kind: 'edit', debt }));
 
   const cards = useCards();
   const people = peopleSummary(l.debts, l.transactions, l.pots, l.balances);
@@ -123,7 +126,7 @@ export default function Debts() {
           <Glass style={{ display: 'grid', gap: 6 }}><b>Paid off</b>
             {l.debts.filter((d) => d.status === 'paid').map((d) => (
               <div key={d.id} className="sum-row"><span>{d.creditor}</span><span className="small faint">{formatMoney(d.originalAmount, 'CRC')}</span>
-                <span className="debt-actions"><button className="btn btn-sm btn-ghost" onClick={() => setSheet({ kind: 'edit', debt: d })}>Edit</button><button className="btn btn-sm btn-ghost" onClick={() => setSheet({ kind: 'delete', debt: d })}>Delete</button></span></div>
+                <span className="debt-actions"><ItemMenu name={d.creditor} onEdit={() => setSheet({ kind: 'edit', debt: d })} onRemove={() => setSheet({ kind: 'delete', debt: d })} /></span></div>
             ))}
           </Glass>
         )}
@@ -201,8 +204,7 @@ function DebtCard({ debt, payoff, avgIncome, onSheet }: { debt: Debt; payoff: Re
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <GlassBtn className="btn btn-primary btn-sm" title="Log money you actually sent. It lowers what you owe and takes the money out of your account or fund." onClick={() => onSheet({ kind: 'pay', debt })}>I paid…</GlassBtn>
           <GlassBtn className="btn btn-sm" onClick={() => onSheet({ kind: 'confirm', debt })}>Confirm balance</GlassBtn>
-          <button className="btn btn-sm btn-ghost" onClick={() => onSheet({ kind: 'edit', debt })}>Edit</button>
-          <button className="btn btn-sm btn-ghost" onClick={() => onSheet({ kind: 'delete', debt })}>Delete</button>
+          <ItemMenu name={debt.creditor} onEdit={() => onSheet({ kind: 'edit', debt })} onRemove={() => onSheet({ kind: 'delete', debt })} />
         </div>
       </div>
 

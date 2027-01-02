@@ -3,7 +3,7 @@
 //
 // It is the kit's own switch behaviour (glass.js glassSwitch) rebuilt for React rows of links and buttons:
 // - when the selection changes, the pill lifts into a clear lens (it magnifies and bends what's under it),
-//   stretches along the way it moves in proportion to its speed, and springs into place, overshooting a little;
+//   and slides into place with a critically damped spring (v0.65: no stretch, no lift, no overshoot);
 // - it can be dragged: press anywhere on the row and slide, the lens follows the finger, and letting go picks
 //   the nearest option (a plain click still works the normal way);
 // - rows of different widths, rows that wrap, and rows whose items change width (the icon row shows the
@@ -59,6 +59,7 @@ export function useLiquidSwitch(rootRef: RefObject<HTMLElement | null>, { lens =
     let elW = 0, elH = 0; // the element's real size (set to the goal size; the scale makes up the difference)
     let held = false, moved = false, startX = 0, startY = 0, frame = 0, last = 0, now = -1, count = 0;
     let g: GlassHandle | null = null, building = false;
+    let ro: ResizeObserver | null = null;
     const insideGlass = () => !!root.parentElement?.closest('.lg');
     const canLens = () => lens !== 'never' && !transparencyReduced() && !motionOff() && !insideGlass();
 
@@ -74,8 +75,7 @@ export function useLiquidSwitch(rootRef: RefObject<HTMLElement | null>, { lens =
     };
 
     const paint = () => {
-      const stretch = Math.min(.28, Math.hypot(s.vx, s.vy) / 5200);
-      const lift = root.classList.contains('lifted') && !motionOff() ? 1.1 : 1;
+      const stretch = 0, lift = 1; // v0.65: the pill no longer stretches or lifts (nothing bounces)
       const along = Math.abs(s.vx) >= Math.abs(s.vy);
       const sx = (s.w / (elW || 1)) * lift * (1 + (along ? stretch : -stretch * .5));
       const sy = (s.h / (elH || 1)) * lift * (1 + (along ? -stretch * .5 : stretch));
@@ -89,7 +89,7 @@ export function useLiquidSwitch(rootRef: RefObject<HTMLElement | null>, { lens =
     const tick = (t: number) => {
       const dt = Math.min(.032, (t - last) / 1000 || .016);
       last = t;
-      const k = held ? 900 : 260, d = held ? 52 : 22;
+      const k = held ? 900 : 260, d = held ? 60 : 33; // v0.65: critically damped (d ≥ 2√k): slides and settles, no wobble
       for (let i = 0; i < 4; i++) {
         for (const [p, v] of [['x', 'vx'], ['y', 'vy'], ['w', 'vw'], ['h', 'vh']] as const) {
           s[v] += ((goal[p] - s[p]) * k - s[v] * d) * dt / 4;
@@ -99,7 +99,9 @@ export function useLiquidSwitch(rootRef: RefObject<HTMLElement | null>, { lens =
       const rest = !held && (['x', 'y', 'w', 'h'] as const).every((p) => Math.abs(goal[p] - s[p]) < .3) && Math.hypot(s.vx, s.vy, s.vw, s.vh) < 6;
       if (rest) {
         Object.assign(s, goal, { vx: 0, vy: 0, vw: 0, vh: 0 });
-        frame = 0; lensOff(); paint(); return;
+        frame = 0; lensOff(); paint();
+        follow(false); // v0.65: one last look once at rest, in case the row changed size while the pill travelled
+        return;
       }
       paint();
       frame = requestAnimationFrame(tick);
@@ -122,6 +124,7 @@ export function useLiquidSwitch(rootRef: RefObject<HTMLElement | null>, { lens =
       const sameRow = list.length === count;
       count = list.length;
       if (i < 0) { now = -1; return () => { thumb.style.visibility = 'hidden'; }; }
+      list.forEach((n) => ro?.observe(n)); // items that arrived later (a new section's tabs) report their size too
       const b = box(list[i]!);
       return () => {
         thumb.style.visibility = '';
@@ -129,8 +132,12 @@ export function useLiquidSwitch(rootRef: RefObject<HTMLElement | null>, { lens =
         size(b.w, b.h);
         const changed = i !== now;
         now = i;
+        // v0.65 (the stuck pill): while the pill is travelling, a size change only moves its target and the spring
+        // carries on there. Before, size changes were ignored mid-flight (the icon row grows the chosen section's
+        // name, the tab row moves into the new page's header), so the pill could settle on the old width.
+        if (frame && !changed && sameRow) return;
         if (!animate || !sameRow || motionOff() || matchMedia('(prefers-reduced-motion: reduce)').matches || !s.w) return snap();
-        if (changed) { lensOn(); run(); } else if (!frame) snap();
+        if (changed) { lensOn(); run(); } else snap();
       };
     };
 
@@ -172,9 +179,10 @@ export function useLiquidSwitch(rootRef: RefObject<HTMLElement | null>, { lens =
     // Changes to the row itself and to the pill (its 'lifted', its glass class) are ours: ignore them.
     const mo = new MutationObserver((recs) => { if (recs.some((r) => r.target !== root && r.target !== thumb)) follow(true); });
     mo.observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-selected', 'aria-checked', 'aria-current', 'class'] });
-    const ro = new ResizeObserver(() => { if (!frame) follow(false); });
+    ro = new ResizeObserver(() => follow(false));
     ro.observe(root);
-    items().forEach((n) => ro.observe(n));
+    items().forEach((n) => ro!.observe(n));
+    void document.fonts?.ready.then(() => follow(false)); // a late web font changes every option's width
     root.addEventListener('pointerdown', onDown);
     root.addEventListener('pointermove', onMove);
     root.addEventListener('pointerup', onUp);
@@ -182,7 +190,7 @@ export function useLiquidSwitch(rootRef: RefObject<HTMLElement | null>, { lens =
     if (!s.w) thumb.style.visibility = 'hidden'; // until the first batched measure places it
     follow(false);
     return () => {
-      mo.disconnect(); ro.disconnect(); cancelAnimationFrame(frame); jobs.delete(key); lensOff();
+      mo.disconnect(); ro?.disconnect(); cancelAnimationFrame(frame); jobs.delete(key); lensOff();
       root.removeEventListener('pointerdown', onDown); root.removeEventListener('pointermove', onMove);
       root.removeEventListener('pointerup', onUp); root.removeEventListener('pointercancel', onUp);
     };

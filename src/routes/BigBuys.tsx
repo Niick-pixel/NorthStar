@@ -1,3 +1,4 @@
+import { useOpenParam } from '../app/openParam';
 /**
  * Budget → Big buys: expensive things you want, each saved for apart in its own fund.
  * Set a price (and a date, if you want), put money in whenever you can, and when the
@@ -10,6 +11,8 @@ import { Glass, Money, Pill } from '../design/components';
 import { InfoTip } from '../design/components/InfoTip';
 import { PageHeader, Sheet } from '../ui/Sheet';
 import { GlassBtn } from '../design/liquid';
+import { ItemMenu } from '../design/components/ItemMenu';
+import { removeAudited } from '../app/undo';
 import { bigBuyStatus, contribution, purchase, sortBigBuys, type BigBuyStatus } from '../domain/bigbuys';
 import { asSavings } from '../domain/fundmoves';
 import type { FlowContext } from '../domain/ledger';
@@ -35,6 +38,7 @@ export default function BigBuys() {
   const l = useLedger();
   const items = useBigBuys();
   const [edit, setEdit] = useState<Goal | 'new' | null>(null);
+  useOpenParam(l.goals, (g) => g.id, setEdit);
   const [fund, setFund] = useState<Goal | null>(null);
   const [buy, setBuy] = useState<Goal | null>(null);
   const wishes = items.filter((x) => !x.status.bought);
@@ -107,6 +111,18 @@ export default function BigBuys() {
   );
 }
 
+/** Remove a big buy (and its empty fund), with Undo. If its fund still holds money, ask first: the money stays in
+ *  the account, it just isn't set apart any more. */
+async function removeBigBuy(goal: Goal, l: ReturnType<typeof useLedger>) {
+  const pot = l.pot.get(goal.potId ?? '');
+  const bal = pot ? l.balances.get(pot.accountId)?.pots.get(pot.id) ?? 0 : 0;
+  if (bal > 0 && !window.confirm(`Its fund still holds ${crc(bal)}. Remove the big buy anyway? The money stays in the account, it just isn't set apart any more.`)) return;
+  await removeAudited(`Removed “${goal.name}”`, async () => {
+    await saveGoal({ ...goal, archived: true });
+    if (pot && bal === 0) await savePot({ ...pot, archived: true });
+  });
+}
+
 function BigBuyCard({ goal, saved, s, onFund, onBuy, onEdit }: { goal: Goal; saved: number; s: BigBuyStatus; onFund: () => void; onBuy: () => void; onEdit: () => void }) {
   const l = useLedger();
   const where = l.account.get(l.pot.get(goal.potId ?? '')?.accountId ?? '')?.name;
@@ -115,6 +131,7 @@ function BigBuyCard({ goal, saved, s, onFund, onBuy, onEdit }: { goal: Goal; sav
       <div className="bb-top">
         <h3>{goal.name}</h3>
         {s.canBuy ? <Pill tone="income">Ready to buy</Pill> : goal.targetDate ? <Pill tone={s.monthsLeft === 0 ? 'debt' : 'neutral'}>by {formatDateCR(goal.targetDate)}</Pill> : null}
+        <ItemMenu name={goal.name} onEdit={onEdit} onRemove={() => removeBigBuy(goal, l)} />
       </div>
       {goal.note && <p className="small muted bb-note">{goal.note}</p>}
       <div className="bb-amounts">
@@ -134,7 +151,6 @@ function BigBuyCard({ goal, saved, s, onFund, onBuy, onEdit }: { goal: Goal; sav
       <div className="bb-actions">
         <GlassBtn className="btn btn-sm btn-primary" onClick={onFund}>Put money in</GlassBtn>
         <GlassBtn className="btn btn-sm" onClick={onBuy} disabled={saved <= 0}>Bought it</GlassBtn>
-        <GlassBtn className="btn btn-sm btn-ghost" onClick={onEdit}>Edit</GlassBtn>
         {where && <span className="small faint bb-where">Fund in {where}</span>}
       </div>
     </Glass>
@@ -173,15 +189,6 @@ function EditForm({ goal, onDone }: { goal: Goal | null; onDone: () => void }) {
     });
     onDone();
   }
-  async function remove() {
-    if (!goal) return;
-    const pot = l.pot.get(goal.potId ?? '');
-    const bal = pot ? l.balances.get(pot.accountId)?.pots.get(pot.id) ?? 0 : 0;
-    if (bal > 0 && !window.confirm(`Its fund still holds ${crc(bal)}. Remove the big buy anyway? The money stays in the account, it just isn't set apart any more.`)) return;
-    await saveGoal({ ...goal, archived: true });
-    if (pot && bal === 0) await savePot({ ...pot, archived: true });
-    onDone();
-  }
   return (
     <form onSubmit={(e) => { e.preventDefault(); void save(); }} style={{ display: 'grid', gap: 12 }}>
       <div className="field"><label htmlFor="bb-n">What is it</label><input id="bb-n" data-autofocus className="input" placeholder="Laptop, trip to Japan, new phone…" value={name} onChange={(e) => setName(e.target.value)} /></div>
@@ -196,7 +203,6 @@ function EditForm({ goal, onDone }: { goal: Goal | null; onDone: () => void }) {
       <div className="field"><label htmlFor="bb-note">Note <span className="small faint">optional</span></label><input id="bb-note" className="input" placeholder="Model, store, link…" value={note} onChange={(e) => setNote(e.target.value)} /></div>
       {err && <p className="small" style={{ color: 'var(--expense)', margin: 0 }}>{err}</p>}
       <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
-        {goal && <GlassBtn type="button" className="btn btn-ghost" style={{ marginRight: 'auto' }} onClick={() => void remove()}>Remove</GlassBtn>}
         <GlassBtn type="submit" className="btn btn-primary">{goal ? 'Save' : 'Add big buy'}</GlassBtn>
       </div>
     </form>

@@ -1,3 +1,5 @@
+import { useOpenParam } from '../../app/openParam';
+import { ItemMenu } from '../../design/components/ItemMenu';
 /**
  * Plan → Yearly costs: what comes once or a few times a year (marchamo, RTV, insurance, school, yearly
  * subscriptions, property tax, domains). Found in your history and in yearly recurring items, plus your own.
@@ -6,7 +8,6 @@
  * Math in domain/yearlycosts.ts; your list lives in the `yearlyCosts` preference.
  */
 import { useMemo, useState } from 'react';
-import { Pencil, Trash2 } from 'lucide-react';
 import { useLedger } from '../../app/data';
 import { usePref } from '../../app/prefs';
 import { Glass, Pill } from '../../design/components';
@@ -29,6 +30,7 @@ export default function YearlyCosts() {
   const today = todayISO();
   const [pref, setPref] = usePref('yearlyCosts');
   const [edit, setEdit] = useState<YearlyCost | 'new' | null>(null);
+  useOpenParam(pref.items, (c) => c.id, setEdit);
   const [toast, setToast] = useState<{ msg: string; undo?: () => void } | null>(null);
 
   const found = useMemo(() => [...detectFromRecurring(l.recurring), ...detectFromHistory(l.transactions, l.categories, today)], [l.recurring, l.transactions, l.categories, today]);
@@ -139,8 +141,7 @@ function CostRow({ r, fund, onEdit, onRemove }: { r: DueRow; fund?: string; onEd
       <span role="cell" className="r money">{crc(r.shouldHave)}</span>
       <span role="cell" className="r">{c.fund ? <><span className="money">{crc(r.covered)}</span><br /><span className="small faint" title={fund}>{ok ? <Pill tone="income">on track</Pill> : <Pill tone="debt">{crc(r.shouldHave - r.covered)} behind</Pill>}</span></> : <span className="small faint">no fund</span>}</span>
       <span role="cell" className="yc-act">
-        <button className="icon-btn" aria-label={`Edit ${c.name}`} title="Edit" onClick={onEdit}><Pencil size={15} /></button>
-        <button className="icon-btn" aria-label={`Remove ${c.name}`} title="Remove" onClick={onRemove}><Trash2 size={15} /></button>
+        <ItemMenu name={c.name} onEdit={onEdit} onRemove={onRemove} />
       </span>
     </div>
   );

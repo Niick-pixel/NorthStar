@@ -68,12 +68,9 @@ export function Segmented<T extends string>({ value, options, onChange, label }:
 
 /** Pressable card with a gentle spring scale. */
 export function PressCard({ children, onClick, label }: { children: ReactNode; onClick?: () => void; label: string }) {
-  const reduce = useReducedMotion();
-  return (
+    return (
     <motion.button
       type="button" title={label} onClick={onClick}
-      whileTap={reduce ? undefined : { scale: 0.97 }}
-      transition={SPRING.snappy}
       className="glass" style={{ padding: 20, textAlign: 'left', cursor: 'pointer', color: 'inherit', font: 'inherit', width: '100%' }}
     >
       {children}
@@ -114,3 +111,4 @@ export function Collapse({ open, children }: { open: boolean; children: ReactNod
     </AnimatePresence>
   );
 }
+export { ItemMenu, type ItemAction } from './ItemMenu';

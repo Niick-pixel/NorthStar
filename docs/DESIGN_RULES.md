@@ -1,5 +1,21 @@
 # Northstar Economy: notes for Claude
 
+## v0.65: nothing bounces (overrides the squash, stretch and overshoot described below)
+
+- **No control swells, squashes or wobbles.** Glass buttons, capsules and floating rows don't move under the
+  pointer; adapter.css overrides the kit's own `button.lg:active` squash and its `linear()` wobble (kit files stay
+  untouched). A pressed `.btn` darkens a touch (`filter: brightness`), nothing moves. No `whileTap` scale.
+- **Springs are critically damped** (damping ≥ 2·√stiffness): `SPRING` presets, `glassArrive` (a uniform 0.97 →
+  1 glide from where the piece belongs, no squash) and the liquid switch (k 260 / d 33, 900 / 60 while held).
+- **The selection pill slides; it no longer stretches or lifts.** It still becomes a clear lens while it moves.
+- **Easings never overshoot** (no cubic-bezier y outside 0…1). `nobounce.test.ts` fails the build otherwise.
+- **The stuck pill:** the switch now follows size changes while it travels and takes one last look at rest; the
+  icon row has no padding transition. e2e "the selection pill always lands on the chosen option" guards it.
+- **The ⋯ menu** (`design/components/ItemMenu.tsx`) is on everything you create (big buys, goals, yearly costs,
+  warranties, rules, reports, debts, people): Edit · Remove, with Undo (`app/undo.ts`). It is calm and solid, not
+  glass: at 160 px the dialog preset's bevel made its words unreadable. `?open=<id>` opens an item's edit window;
+  the search box (Ctrl K) finds your own items.
+
 ## Glass rules
 
 The look is "liquid glass" over a soft wallpaper (Settings → Appearance → Background). Real glass is the

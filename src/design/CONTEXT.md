@@ -32,7 +32,7 @@ colour with meaning). Don't undo its rules.
 | Glass on a new floating piece | `lg/useGlass.ts`, `docs/DESIGN_RULES.md` rules 1–8 |
 | Pill stuck / switch motion | `liquidSwitch.ts`, `LiquidRow.tsx` |
 | Top bar sizes, page grid | `layout.css` |
-| Press / hover feel of glass | `lg/adapter.css` |
+| Press / hover feel (nothing bounces since v0.65) | `lg/adapter.css`, `nobounce.test.ts` |
 | A new wallpaper | `glass.css`, `wallpapers/`, the "-card image" recipe in `docs/DESIGN_RULES.md` |
 | Charts | `components/charts.tsx` (recharts) |
 
