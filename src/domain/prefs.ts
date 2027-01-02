@@ -33,6 +33,8 @@ export const PREF_DEFAULTS = {
   payroll: { mySavingsPerQuincena: 7_000_000, associationPerQuincena: 3_500_000, aporteObreroMonthly: 1_600_000, aportePatronalMonthly: 1_600_000 } as Payroll,
   calcRates: { cdpAnnualRatePct: 0, programmedAnnualRatePct: 0, withholdingPct: 15 } as CalcRates,
   notifyBills: false,
+  /** v0.67 Inventory is optional: its section shows when this is on, or once you have products. */
+  showInventory: false,
   /** Dashboard cards you've hidden (ids from DASH_CARDS). */
   dashHidden: [] as string[],
   /** Budget alert: warn when a category reaches this share of its budget. */

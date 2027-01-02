@@ -15,8 +15,9 @@ import { useCards } from './CardsWidget';
 import { budgetFor } from '../domain/tracker';
 import { formatMoney } from '../lib/money';
 import { todayISO } from '../lib/dates';
-import { SECTIONS } from '../app/nav';
-import { pageLabel, secLabel, useT } from '../i18n';
+import { TOOLS } from '../app/nav';
+import { useSections } from '../app/ShellParts';
+import { pageLabel, secLabel, useT, viewLabel } from '../i18n';
 
 const GROUPS = ['Fixed', 'Living', 'Discretionary'] as const;
 
@@ -105,18 +106,19 @@ export default function Limits() {
 /** Phone "More": every section and page, as big buttons. */
 export function More() {
   const t = useT();
+  const sections = useSections();
   return (
     <div className="limits">
-      {SECTIONS.map((s) => {
+      {sections.map((s) => {
         const Icon = s.icon;
         return (
           <section key={s.id} className="glass lim-card">
             <header><h2 style={{ display: 'flex', gap: 8, alignItems: 'center' }}><Icon size={18} aria-hidden />{secLabel(s)}</h2></header>
-            <div className="more-links">{s.pages.map((p) => <Link key={p.to} to={p.to} className="btn">{pageLabel(p)}</Link>)}</div>
+            <div className="more-links">{s.pages.flatMap((p) => (p.views && p.views.length > 1 ? p.views.map((x) => <Link key={x.to} to={x.to} className="btn">{x.to === p.to ? pageLabel(p) : viewLabel(x)}</Link>) : [<Link key={p.to} to={p.to} className="btn">{pageLabel(p)}</Link>]))}</div>
           </section>
         );
       })}
-      <section className="glass lim-card"><div className="more-links"><Link to="/settings" className="btn">{t('shell.settings')}</Link></div></section>
+      <section className="glass lim-card"><div className="more-links">{TOOLS.views!.map((x) => <Link key={x.to} to={x.to} className="btn">{viewLabel(x)}</Link>)}<Link to="/settings" className="btn">{t('shell.settings')}</Link></div></section>
     </div>
   );
 }

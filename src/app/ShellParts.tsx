@@ -8,18 +8,19 @@ import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef,
 import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { CalendarClock, Palette, SlidersHorizontal, X } from 'lucide-react';
+import { CalendarClock, Palette, SlidersHorizontal, Wrench, X } from 'lucide-react';
 import { openThemeStudio } from './ThemeStudio';
 import { LiquidRow } from '../design/LiquidRow';
 import { GLASS, useGlass } from '../design/lg/useGlass';
-import { canonicalPath, SECTIONS, SETTINGS_PATHS, sectionFor } from './nav';
+import { canonicalPath, SECTIONS, SETTINGS_PATHS, TOOLS_PATHS, sectionFor, viewsFor, type Section } from './nav';
+import { usePref } from './prefs';
 import { useLedger } from './data';
 import { useCoach } from './coach';
 import { useCalendar, usePendingReminders } from './useRecurring';
 import { addDays, formatDateCR, todayISO } from '../lib/dates';
 import { formatMoney } from '../lib/money';
 import { PaydaySection } from './PaydayRoutine';
-import { pageLabel, secBlurb, secLabel, t, useT } from '../i18n';
+import { pageLabel, secBlurb, secLabel, t, useT, viewLabel } from '../i18n';
 
 export type ShellLayout = 'center' | 'sidebar';
 /** The layout in use, and a way for page headers to say "I show the section tabs" (so the shell doesn't). */
@@ -78,15 +79,46 @@ export function SectionTabsBox({ box }: { box: HTMLElement }) {
   return createPortal(<SectionTabs />, box);
 }
 
+/** The sections shown in the icon row: Inventory only when it is turned on or you have products (v0.67). */
+export function useSections(): Section[] {
+  const [show] = usePref('showInventory');
+  const l = useLedger();
+  const has = show || l.products.length > 0;
+  return useMemo(() => (has ? SECTIONS : SECTIONS.filter((s) => !s.optional)), [has]);
+}
+
+/** A tab's views (the old pages it merges), as a switch on the right of the page header. Each view keeps its own
+ *  address, so it is a row of links; the selection is the same liquid pill as every other switch. */
+export function HeadViews() {
+  useT();
+  const loc = useLocation();
+  const views = viewsFor(loc.pathname);
+  if (views.length < 2) return null;
+  const here = loc.pathname.replace(/\/$/, '') || '/';
+  return (
+    <LiquidRow as="nav" className="segmented head-views" aria-label={t('shell.views')}>
+      {views.map((x) => {
+        const on = x.to === here || (canonicalPath(here) === x.to && !views.some((y) => y.to === here));
+        return (
+          <Link key={x.to} to={x.to} data-lq aria-current={on ? 'page' : undefined} className="head-view">
+            <span className="lens-label">{viewLabel(x)}</span>
+          </Link>
+        );
+      })}
+    </LiquidRow>
+  );
+}
+
 /** What a section's number counts, said on hover. */
 export const badgeWhy = (id: string, n: number) => id === 'activity' ? t.n('shell.badge.bills', n) : id === 'coach' ? t.n('shell.badge.coach', n) : `${n}`;
 
 /** The sections as icons in one capsule; the current one also shows its name. */
 export function IconNav({ currentId, badges, entry }: { currentId?: string; badges: Record<string, number>; entry: (s: (typeof SECTIONS)[number]) => string }) {
   useT();
+  const sections = useSections();
   return (
     <LiquidRow as="nav" floating adaptive className="icon-nav" aria-label={t('shell.main')} data-tour="sidebar">
-      {SECTIONS.map((s) => {
+      {sections.map((s) => {
         const active = currentId === s.id;
         const n = badges[s.id] ?? 0;
         const Icon = s.icon;
@@ -109,8 +141,12 @@ export function CornerTools({ syncText, syncDot, attention }: { syncText: string
   const t = useT();
   const loc = useLocation();
   const inSettings = SETTINGS_PATHS.includes(loc.pathname);
+  const inTools = TOOLS_PATHS.includes(loc.pathname);
   return (
     <div className="corner-tools">
+      <Link to="/calculators" className={`corner-btn ${inTools ? 'active' : ''}`} aria-label={t('shell.tools')} title={t('shell.toolsHint')} aria-current={inTools ? 'page' : undefined}>
+        <Wrench size={16} aria-hidden />
+      </Link>
       <button type="button" className="corner-btn" onClick={openThemeStudio} aria-label={t('shell.themeStudio')} title={t('shell.themeStudio')}>
         <Palette size={16} aria-hidden />
       </button>

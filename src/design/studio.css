@@ -91,7 +91,7 @@ body { font-size: 13px; letter-spacing: -0.006em; }
 .card-h :is(.infotip, .pill, .n, .badge, a, button) { text-transform: none; letter-spacing: 0; }
 .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--text-dim); font-weight: 650; display: flex; align-items: center; gap: 4px; }
 .segmented { background: rgb(var(--shadow-rgb) / .04); }
-:root[data-palette="studio"] .segmented button[aria-checked="true"] { color: var(--on-ink); }
+:root[data-palette="studio"] :is(.segmented button[aria-checked="true"], .segmented > a.head-view[aria-current="page"]) { color: var(--on-ink); }
 :root[data-palette="studio"] .seg-pill { background: var(--ink); box-shadow: none; }
 
 @media (max-width: 760px) {

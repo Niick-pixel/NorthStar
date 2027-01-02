@@ -1,7 +1,7 @@
 import { Link, NavLink, useLocation, useOutlet } from 'react-router-dom';
 import { ThemeStudio, useThemeStudio } from './ThemeStudio';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Search, Settings as SettingsIcon, Plus, LayoutDashboard, Gauge, ArrowLeftRight, PieChart, Menu } from 'lucide-react';
+import { Search, Settings as SettingsIcon, Plus, LayoutDashboard, Gauge, ArrowLeftRight, PieChart, Menu, Wrench } from 'lucide-react';
 import { useSync, chooseFolder, suggestedFolder } from '../sync';
 import { isTauri } from '../sync/backends';
 import { checkForUpdate, type UpdateInfo } from '../sync/updater';
@@ -24,7 +24,7 @@ import { startCardTint } from '../design/cardTint';
 import { formatMoney } from '../lib/money';
 import { useLedger } from './data';
 import { useCoach } from './coach';
-import { ALL_PAGES, SECTIONS, SETTINGS_PATHS, canonicalPath, sectionFor } from './nav';
+import { ALL_PAGES, SECTIONS, SETTINGS_PATHS, TOOLS_PATHS, canonicalPath, sectionFor } from './nav';
 import { GuidedTour } from './Tour';
 import { NotificationBell } from './Notifications';
 import { FxCalc } from './FxCalc';
@@ -34,7 +34,7 @@ import { GlassBackdrop, GlassBtn, GlassPill, useBackdrop } from '../design/liqui
 import { GLASS, useGlass, useGlassLight } from '../design/lg/useGlass';
 import { useTheme } from './theme';
 import { secBlurb, secLabel, t, useT } from '../i18n';
-import { CornerTools, IconNav, SectionTabs, SectionTabsBox, ShellCtx, TabsSlot, TodayDrawer, badgeWhy, useTabsBox, type ShellLayout } from './ShellParts';
+import { CornerTools, IconNav, SectionTabs, SectionTabsBox, ShellCtx, TabsSlot, TodayDrawer, badgeWhy, useSections, useTabsBox, type ShellLayout } from './ShellParts';
 
 /** The current page. It swaps in at once: no fade, no rise, no crossfade (they made every tab change feel slow
     and re-drew the glass on each frame). The loading boundary stays mounted across pages, so React keeps the
@@ -123,6 +123,8 @@ export default function Shell() {
   useEffect(() => { if (current && current.pages.some((p) => p.to === loc.pathname)) writePersisted(`lastPage.${current.id}`, loc.pathname); }, [current, loc.pathname]);
   const entry = (s: (typeof SECTIONS)[number]) => { const last = readPersisted<string>(`lastPage.${s.id}`, s.pages[0]!.to); return s.pages.some((p) => p.to === last) ? last : s.pages[0]!.to; };
   const inSettings = SETTINGS_PATHS.includes(loc.pathname);
+  const inTools = TOOLS_PATHS.includes(loc.pathname);
+  const sections = useSections();
   const syncDot = !status ? 'var(--text-3)' : status.phase === 'locked' || status.phase === 'syncing' || status.phase === 'offline' || status.dirty ? 'var(--debt)' : status.phase === 'error' ? 'var(--expense)' : 'var(--income)';
   // A dot on Settings only when something needs you: a save problem, a locked file, or no data folder in the desktop app.
   const syncAttention = isTauri() ? (!status || status.phase === 'locked' || status.phase === 'error') : false;
@@ -200,7 +202,7 @@ export default function Shell() {
             <span>Northstar<small className="brand-tag">Economy · Personal · CRC</small></span>
           </Link>
           <ul className="nav-sections">
-            {SECTIONS.map((s) => {
+            {sections.map((s) => {
               const active = current?.id === s.id;
               const Icon = s.icon;
               const n = badges[s.id] ?? 0;
@@ -218,6 +220,11 @@ export default function Shell() {
           </ul>
           <SidebarAccounts syncText={syncText} syncDot={syncDot} />
           <div className="sidebar-bottom">
+            <Link to="/calculators" title={t('shell.toolsHint')} className={`nav-item ${inTools ? 'active' : ''}`} aria-current={inTools ? 'page' : undefined}>
+              {inTools && <GlassPill group="nav" className="nav-pill" radius={12} />}
+              <Wrench size={17} strokeWidth={1.9} aria-hidden style={{ position: 'relative' }} />
+              <span style={{ position: 'relative', display: 'grid' }}>{t('shell.tools')}</span>
+            </Link>
             <Link to="/settings" title={syncText} className={`nav-item ${inSettings ? 'active' : ''}`} data-tour="settings" aria-current={inSettings ? 'page' : undefined}>
               {inSettings && <GlassPill group="nav" className="nav-pill" radius={12} />}
               <SettingsIcon size={17} strokeWidth={1.9} aria-hidden style={{ position: 'relative' }} />

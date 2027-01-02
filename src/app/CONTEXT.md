@@ -8,7 +8,7 @@ a movement, search, Theme studio, tour) and the hooks every page uses (ledger, p
 | Job | Read | Also |
 |---|---|---|
 | Top bar, icon row, section tabs, page frame | `Shell.tsx`, `ShellParts.tsx` | `design/layout.css`, `docs/DESIGN_RULES.md` |
-| Sections, tabs, which tab is lit | `nav.ts` (`SECTIONS`, `ALIASES`) | `i18n/en.ts` page keys |
+| Sections, tabs, views, which tab is lit, Tools, optional Inventory | `nav.ts` (`SECTIONS`, `TOOLS`, `viewsFor`, `ALIASES` built from views), `ShellParts.tsx` (`HeadViews`, `useSections`) | `nav.test.ts`, `i18n/en.ts` `page.` and `view.` keys |
 | Add a movement (kinds, split, items, any order) | `QuickAdd.tsx` | `app/shell.css` (`.qa-*`), `db/repo.ts` |
 | Search / command palette (Ctrl K) | `CommandPalette.tsx` | `nav.ts` `ALL_PAGES` |
 | Bell and notifications | `Notifications.tsx`, `reminders.ts`, `useRecurring.ts` | |

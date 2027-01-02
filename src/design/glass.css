@@ -204,7 +204,7 @@
 :root[data-backdrop="glass"] :is(.section-tab-pill, .seg-pill, .nav-pill)[data-moving] {
   background: var(--lg-lens) !important; box-shadow: var(--lg-lens-shadow), 0 14px 28px -12px rgb(var(--shadow-rgb) / .35) !important;
 }
-:root[data-backdrop="glass"] :is(.top-section.active, .section-tab.active, .segmented button[aria-checked="true"], .chipopt.on, .chipopt.on .chipopt-label) { color: var(--text); }
+:root[data-backdrop="glass"] :is(.top-section.active, .section-tab.active, .segmented button[aria-checked="true"], .segmented > a.head-view[aria-current="page"], .chipopt.on, .chipopt.on .chipopt-label) { color: var(--text); }
 :root[data-backdrop="glass"] .chipopt.on .chip-key { color: var(--text-dim); border-color: var(--lg-line); }
 :root[data-backdrop="glass"] .top-section.active .nav-badge { background: rgb(var(--shadow-rgb) / .1); color: var(--text); }
 :root[data-backdrop="glass"] .segmented { background: rgb(255 255 255 / .22); border-color: var(--lg-rim-soft); }

@@ -157,6 +157,7 @@ function AppearancePanel() {
         <LayoutRow />
         <BackdropRow />
         <ActivityViewRow />
+        <InventoryRow />
         <Row label={t('set.density')} hint={t('set.densityHint')}>
           <Segmented<Appearance['density']> label={t('set.density')} value={a.density} onChange={(density) => set({ density })} options={[{ value: 'comfortable', label: t('set.comfortable') }, { value: 'compact', label: t('set.compact') }]} />
         </Row>
@@ -935,5 +936,16 @@ export default function Settings() {
         </div>
       </div>
     </div>
+  );
+}
+
+/** v0.67 Inventory is optional: its section appears in the top bar when this is on (or once you have products). */
+function InventoryRow() {
+  const [show, setShow] = usePref('showInventory');
+  const l = useLedger();
+  return (
+    <Row label="Inventory" hint={l.products.length ? `Shown: you have ${l.products.length} products.` : 'Products, stock and sales, for a small shop. Hidden until you turn it on.'}>
+      <GlassSwitch bare label="Show Inventory" checked={show || l.products.length > 0} disabled={l.products.length > 0} onChange={(on) => void setShow(on)} />
+    </Row>
   );
 }

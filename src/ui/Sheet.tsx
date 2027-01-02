@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { HeadTabs } from '../app/ShellParts';
+import { HeadTabs, HeadViews } from '../app/ShellParts';
 import { X } from 'lucide-react';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { t } from '../i18n';
@@ -108,7 +108,7 @@ export function PageHeader({ title, sub, children }: { title: string; sub?: Reac
       {/* The tab row has its own column, centred in the header, so a page's own buttons never push it sideways
           (v0.57): every page of a section shows it in the same place. */}
       <div className="page-head-tabs"><HeadTabs /></div>
-      <div className="page-actions">{children}</div>
+      <div className="page-actions"><HeadViews />{children}</div>
     </header>
   );
 }

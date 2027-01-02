@@ -236,6 +236,12 @@ a.kpi:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px
   .shell[data-layout="center"] .page-actions { justify-content: flex-start; }
   .page-actions .section-tabs { flex: 1 0 100%; flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; }
   .page-actions .section-tabs .section-tab { flex: none; }
+  /* v0.67 A tab's views: their own row under the title, swiped sideways, never squeezing the title (any layout). */
+  .page-head { flex-wrap: wrap; }
+  .page-head > div:first-child { flex: 1 1 100%; }
+  .page-actions { flex-wrap: wrap; }
+  .page-actions .head-views { flex: 1 0 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .head-views > a { flex: none; }
   .home-line { white-space: normal; }
 }
 @media (max-width: 860px) { .cal-amt { font-size: 9px; letter-spacing: -0.03em; } }
@@ -388,6 +394,8 @@ html.frameless .today-panel { top: calc(76px + var(--frame-h)); max-height: calc
   .shell[data-layout="center"] .page-head { grid-template-columns: minmax(0, 1fr) auto; }
   .shell[data-layout="center"] .page-head-tabs { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; margin-top: 8px; overflow-x: auto; scrollbar-width: none; }
   .shell[data-layout="center"] .page-head > .page-actions { grid-column: 2; grid-row: 1; }
+  /* v0.67 A page with views: its switch and buttons get their own row (under the tabs), so the title keeps its line. */
+  .shell[data-layout="center"] .page-head > .page-actions:has(.head-views) { grid-column: 1 / -1; grid-row: 3; justify-self: stretch; justify-content: flex-start; margin-top: 8px; }
 }
 @media (max-width: 1180px) { .shell[data-layout="center"] .page-head-tabs { padding: 4px 10px 10px 4px; margin: 4px -10px -10px -4px; } }
 /* A section with 10+ tabs (Reports) can't share the title's line without running over it: its tabs get their own

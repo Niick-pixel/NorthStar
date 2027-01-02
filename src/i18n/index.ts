@@ -72,6 +72,7 @@ export function useT(): T { useLang(); return t; }
 export const secLabel = (s: { id: string; label: string }) => lookup(`nav.${s.id}`) ?? s.label;
 export const secBlurb = (s: { id: string; blurb: string }) => lookup(`nav.${s.id}.blurb`) ?? s.blurb;
 export const pageLabel = (p: { to: string; label: string }) => lookup(`page.${p.to}`) ?? p.label;
+export const viewLabel = (p: { to: string; label: string }) => lookup(`view.${p.to}`) ?? p.label;
 
 // ── Dates ──
 const MONTHS: Record<Lang, string[]> = {
