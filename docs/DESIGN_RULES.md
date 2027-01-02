@@ -1,5 +1,14 @@
 # Northstar Economy: notes for Claude
 
+## v0.67: the 26-screen map
+
+- Seven sections (Inventory only when turned on or when you have products), **at most 5 tabs each**, plus the
+  Tools window (Calculators · Warranties · Import workbook) at the bottom left beside the Theme studio and Settings.
+- A tab that merges old pages lists them as **views** (`nav.ts`). Each view keeps its own URL, lights its tab, and
+  the page header shows the views as a pill switch on the right (`HeadViews`), before the page's own buttons. On
+  narrow windows and phones the views get their own row under the tabs, so the title is never squeezed.
+- `nav.test.ts` checks ≤ 5 tabs, 26 screens, a route for every view, and that each page lives in one place.
+
 ## v0.66: one design system (overrides older radius, height and title rules)
 
 - **Radii: one concentric scale** (`tokens.css`): `--r-window` 32 (dialogs, sheets) · `--r-card` 24 (cards, menus,
