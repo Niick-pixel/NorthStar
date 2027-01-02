@@ -46,7 +46,7 @@ export default function Goals() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: 16, marginBottom: 16 }}>
         <AutoSavings />
         <Glass strong style={{ display: 'grid', gap: 8 }}>
-          <h2 style={{ margin: 0, fontSize: 18 }}>Savings rate</h2>
+          <h2 className="card-h">Savings rate</h2>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}>
             <span style={{ fontSize: 40, fontWeight: 800 }} className="money">{(rate * 100).toFixed(1)}%</span>
             <Pill tone={rate >= rateTarget ? 'income' : 'debt'}>{rate >= rateTarget ? 'On target' : `Below ${Math.round(rateTarget * 100)}%`}</Pill>
@@ -59,7 +59,7 @@ export default function Goals() {
 
         <Glass strong style={{ display: 'grid', gap: 8 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-            <h2 style={{ margin: 0, fontSize: 18 }}>Automatic savings floor</h2>
+            <h2 className="card-h">Automatic savings floor</h2>
             <button className="btn btn-sm btn-ghost" onClick={() => setEditPayroll(true)}>Edit</button>
           </div>
           <p className="small muted" style={{ margin: 0 }}>What leaves your pay into savings every month without you doing anything.</p>
@@ -74,7 +74,7 @@ export default function Goals() {
         </Glass>
       </div>
 
-      <h2 style={{ fontSize: 15, color: 'var(--text-2)', textTransform: 'uppercase', letterSpacing: '.06em' }}>Goals</h2>
+      <h2 className="card-h">Goals</h2>
       {l.goals.filter((g) => !g.archived && !g.bigBuy).length === 0 ? <Glass><p className="muted" style={{ margin: 0 }}>No goals yet. Link a goal to a fund (e.g. Marchamo, Emergency fund) and its progress updates by itself.</p></Glass> : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 340px), 1fr))', gap: 14 }}>
           {l.goals.filter((g) => !g.archived && !g.bigBuy).map((g) => {

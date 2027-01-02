@@ -14,7 +14,7 @@ export const fmtShort = (v: number) => {
 export function ChartTooltip({ active, payload, label }: { active?: boolean; payload?: { name: string; value: number; color: string }[]; label?: string }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="glass glass-strong" style={{ padding: '10px 14px', borderRadius: 14, fontSize: 13 }}>
+    <div className="glass glass-strong" style={{ padding: '10px 14px', borderRadius: 'var(--r-small)', fontSize: 13 }}>
       {label && <div style={{ fontWeight: 700, marginBottom: 6 }}>{label}</div>}
       {payload.map((p) => (
         <div key={p.name} style={{ display: 'flex', gap: 8, alignItems: 'center' }}>

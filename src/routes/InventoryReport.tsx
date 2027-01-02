@@ -76,7 +76,7 @@ export function SalesReport() {
                 <CartesianGrid vertical={false} stroke={grid} strokeDasharray="3 4" />
                 <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fill: axis, fontSize: 11 }} interval={0} />
                 <YAxis tickLine={false} axisLine={false} tick={{ fill: axis, fontSize: 11 }} width={48} tickFormatter={(v: number) => shortMoney(v)} />
-                <Tooltip formatter={(v: number, n: string) => [crc(v), n]} contentStyle={{ background: 'var(--bg-raised)', border: '1px solid var(--glass-stroke)', borderRadius: 12, fontSize: 12 }} cursor={{ fill: 'rgb(var(--shadow-rgb) / .04)' }} />
+                <Tooltip formatter={(v: number, n: string) => [crc(v), n]} contentStyle={{ background: 'var(--bg-raised)', border: '1px solid var(--glass-stroke)', borderRadius: 'var(--r-small)', fontSize: 12 }} cursor={{ fill: 'rgb(var(--shadow-rgb) / .04)' }} />
                 <Bar dataKey="revenue" name="Sold" fill={inTile} radius={[6, 6, 6, 6]} maxBarSize={18} />
                 <Bar dataKey="atMax" name="At max price" fill={ghost} radius={[6, 6, 6, 6]} maxBarSize={18} />
               </BarChart>
@@ -189,7 +189,7 @@ export function InvestmentReport() {
                 <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fill: axis, fontSize: 11 }} interval={0} />
                 <YAxis tickLine={false} axisLine={false} tick={{ fill: axis, fontSize: 11 }} width={48} tickFormatter={(v: number) => shortMoney(v)} />
                 <ReferenceLine y={0} stroke={axis} />
-                <Tooltip formatter={(v: number, n: string) => [crc(v), n]} contentStyle={{ background: 'var(--bg-raised)', border: '1px solid var(--glass-stroke)', borderRadius: 12, fontSize: 12 }} cursor={{ fill: 'rgb(var(--shadow-rgb) / .04)' }} />
+                <Tooltip formatter={(v: number, n: string) => [crc(v), n]} contentStyle={{ background: 'var(--bg-raised)', border: '1px solid var(--glass-stroke)', borderRadius: 'var(--r-small)', fontSize: 12 }} cursor={{ fill: 'rgb(var(--shadow-rgb) / .04)' }} />
                 <Bar dataKey="invested" name="Invested" fill={outC} radius={[6, 6, 6, 6]} maxBarSize={18} />
                 <Bar dataKey="revenue" name="Sold" fill={inC} radius={[6, 6, 6, 6]} maxBarSize={18} />
                 <Line dataKey="position" name="Running balance (sold − invested)" stroke="var(--tile)" strokeWidth={2} dot={false} type="monotone" />

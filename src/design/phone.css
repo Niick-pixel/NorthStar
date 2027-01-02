@@ -2,13 +2,13 @@
 
 /* Limits page (also fine on desktop). */
 .limits { display: grid; gap: 14px; max-width: 640px; margin: 0 auto; width: 100%; }
-.lim-hero { display: grid; gap: 6px; padding: 22px; border-radius: 26px; }
+.lim-hero { display: grid; gap: 6px; padding: 22px; border-radius: var(--r-card); }
 .lim-k { font-size: 12px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; color: var(--text-faint); }
 .lim-big { font-size: 40px; font-weight: 750; letter-spacing: -.03em; line-height: 1.05; }
 .lim-big.neg { color: var(--expense); }
 .lim-sub { font-size: 13px; color: var(--text-2); }
-.lim-add { margin-top: 10px; height: 52px; font-size: 16px; border-radius: 18px; display: flex; gap: 8px; justify-content: center; align-items: center; }
-.lim-card { padding: 16px 18px; border-radius: 22px; display: grid; gap: 8px; }
+.lim-add { margin-top: 10px; height: 52px; font-size: 16px; border-radius: var(--r-inset); display: flex; gap: 8px; justify-content: center; align-items: center; }
+.lim-card { padding: 16px 18px; border-radius: var(--r-card); display: grid; gap: 8px; }
 .lim-card header { display: flex; justify-content: space-between; align-items: baseline; }
 .lim-card h2 { margin: 0; font-size: 17px; letter-spacing: -.01em; }
 .lim-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
@@ -48,7 +48,7 @@
   .qa-strip .qa-date { width: 100%; }
   /* The sheet fills the width edge to edge (the desktop rule leaves room for side margins the phone doesn't have),
      with the same rounding on both top corners, and its last row clears the iPhone's home bar. */
-  .sheet.sheet-wide { width: 100%; border-radius: 26px 26px 0 0; }
+  .sheet.sheet-wide { width: 100%; border-radius: var(--r-window) var(--r-window) 0 0; }
   .sheet .sheet-foot { padding-bottom: calc(12px + env(safe-area-inset-bottom)); flex-wrap: wrap; }
   .sheet-foot .status { flex: 1 1 100%; white-space: normal; font-size: 12.5px; } /* what's still to answer, in full, above the buttons */
   .sheet-foot .btn { flex: 1 1 0; justify-content: center; min-height: 46px; }

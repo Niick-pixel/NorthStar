@@ -78,7 +78,7 @@ export default function NetWorth({ embedded }: { embedded?: boolean } = {}) {
 
           <Glass strong style={{ display: 'grid', gap: 12 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-              <h2 style={{ margin: 0, fontSize: 18 }}>Net worth by month</h2>
+              <h2 className="card-h">Net worth by month</h2>
               <Segmented label="View" value={view} onChange={setView} options={[{ value: 'chart', label: 'Chart' }, { value: 'table', label: 'Balance sheet' }]} />
             </div>
             {view === 'chart' ? (
@@ -89,7 +89,7 @@ export default function NetWorth({ embedded }: { embedded?: boolean } = {}) {
                     <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fill: axis, fontSize: 12 }} />
                     <YAxis tickFormatter={(v: number) => priv(`₡${(v / 100_000_000).toFixed(1)}M`)} tickLine={false} axisLine={false} width={56} tick={{ fill: axis, fontSize: 12 }} />
                     <ReferenceLine y={0} stroke={axis} />
-                    <Tooltip formatter={(v: number) => formatMoney(v, 'CRC')} contentStyle={{ background: 'var(--solid-surface)', border: '1px solid var(--glass-border)', borderRadius: 12 }} />
+                    <Tooltip formatter={(v: number) => formatMoney(v, 'CRC')} contentStyle={{ background: 'var(--solid-surface)', border: '1px solid var(--glass-border)', borderRadius: 'var(--r-small)' }} />
                     <Line isAnimationActive={false} type="monotone" dataKey="value" name="Net worth" stroke={line} strokeWidth={2} dot={{ r: 4, strokeWidth: 2, fill: 'var(--solid-surface)' }} />
                   </LineChart>
                 </ResponsiveContainer>

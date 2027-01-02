@@ -44,7 +44,7 @@ export function FundActivity() {
 
   return (
     <Glass strong pad={16} className="fund-activity" role="region" aria-label="Latest movements by fund">
-      <h2 className="card-h" style={{ margin: 0 }}>Latest movements by fund
+      <h2 className="card-h">Latest movements by fund
         <InfoTip text="Everything that changed each fund, newest first, with the fund's balance right after. If a deposit you made isn't here, it went into the account but not into the fund: the banner above (or the note under a fund) fixes it. Tap a row to open or edit it." />
       </h2>
       <div className="fund-acts" style={{ ['--cols' as string]: Math.min(lists.length, 3) }}>

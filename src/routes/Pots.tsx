@@ -73,7 +73,7 @@ export default function Pots() {
         return (
           <Glass key={d.id} strong pad={14} className="fund-debt">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
-              <h2 className="card-h" style={{ margin: 0 }}>Paying back: {d.creditor}</h2>
+              <h2 className="card-h">Paying back: {d.creditor}</h2>
               <GlassBtn className="btn btn-primary btn-sm" disabled={setAside <= 0} onClick={() => setPay(d)}>Pay from {pot.name}</GlassBtn>
             </div>
             <LoanPictureCard debt={d} />
@@ -88,7 +88,7 @@ export default function Pots() {
       <div className="funds-col">
       <Glass strong pad={16} className="funds-month">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-          <h2 className="card-h" style={{ margin: 0 }}>Funds month by month</h2>
+          <h2 className="card-h">Funds month by month</h2>
           <div style={{ display: 'flex', gap: 10 }}>
             <select className="input" style={{ width: 110, height: 36 }} aria-label="Year" value={year} onChange={(e) => setYear(Number(e.target.value))}>
               {[...new Set([...l.transactions.map((t) => Number(t.date.slice(0, 4))), Number(today.slice(0, 4))])].sort().map((y) => <option key={y}>{y}</option>)}
@@ -217,7 +217,7 @@ function AssociationCard({ year }: { year: number }) {
     }
     return row;
   }), [l, year, today, accs]);
-  if (!accs.length) return <Glass strong pad={16}><h2 className="card-h" style={{ margin: 0 }}>Association savings</h2><p className="small faint">No Asociación Solidarista accounts yet. Add them in Wealth → Accounts.</p></Glass>;
+  if (!accs.length) return <Glass strong pad={16}><h2 className="card-h">Association savings</h2><p className="small faint">No Asociación Solidarista accounts yet. Add them in Wealth → Accounts.</p></Glass>;
   const total = accs.reduce((s0, a) => s0 + (l.balances.get(a.id)?.total ?? 0), 0);
   const first = data.find((d) => accs.some((a) => typeof d[a.id] === 'number' && (d[a.id] as number) > 0));
   const start = first ? accs.reduce((s0, a) => s0 + ((first[a.id] as number) ?? 0), 0) : 0;
@@ -225,7 +225,7 @@ function AssociationCard({ year }: { year: number }) {
   return (
     <Glass strong pad={16} style={{ display: 'grid', gap: 10, alignContent: 'start' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10 }}>
-        <h2 className="card-h" style={{ margin: 0 }}>Association savings <span className="n">n {accs.length}</span><InfoTip text="Your Asociación Solidarista accounts: your savings plan and the cesantía reserve. Month-end statement figures where you have them; otherwise the app's balance. Payroll contributions add to them each quincena." /></h2>
+        <h2 className="card-h">Association savings <span className="n">n {accs.length}</span><InfoTip text="Your Asociación Solidarista accounts: your savings plan and the cesantía reserve. Month-end statement figures where you have them; otherwise the app's balance. Payroll contributions add to them each quincena." /></h2>
         <span className="small faint">{year}</span>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: `repeat(${accs.length + 1}, minmax(0, 1fr))`, gap: 12 }}>
@@ -238,7 +238,7 @@ function AssociationCard({ year }: { year: number }) {
             <CartesianGrid vertical={false} stroke={grid} />
             <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fill: axis, fontSize: 11 }} />
             <YAxis tickFormatter={(v: number) => priv(`₡${Math.round(v / 100_000)}k`)} tickLine={false} axisLine={false} width={52} tick={{ fill: axis, fontSize: 11 }} />
-            <Tooltip formatter={(v: number) => formatMoney(v, 'CRC')} contentStyle={{ background: 'var(--solid-surface)', border: '1px solid var(--glass-border)', borderRadius: 12 }} cursor={{ fill: 'var(--accent-soft)' }} />
+            <Tooltip formatter={(v: number) => formatMoney(v, 'CRC')} contentStyle={{ background: 'var(--solid-surface)', border: '1px solid var(--glass-border)', borderRadius: 'var(--r-small)' }} cursor={{ fill: 'var(--accent-soft)' }} />
             {accs.map((a, k) => <Bar key={a.id} dataKey={a.id} name={a.name} stackId="a" fill={colors[k % 2]} radius={k === accs.length - 1 ? [4, 4, 0, 0] : undefined} />)}
           </BarChart>
         </ResponsiveContainer>

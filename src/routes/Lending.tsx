@@ -48,7 +48,7 @@ export function LendingPanel({ compact }: { compact?: boolean } = {}) {
   return (
     <Glass strong pad={compact ? 12 : 16} className={`lend-panel${compact ? ' compact' : ''}`} role="region" aria-label="Money I lent">
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-        <h2 className="card-h" style={{ margin: 0 }}>Money I lent <InfoTip text="Money friends, your girlfriend or family owe you. Lending moves it from your account to 'Money I lent', so it still counts as yours in Wealth and is never spending. When they pay you back, it moves back." /></h2>
+        <h2 className="card-h">Money I lent <InfoTip text="Money friends, your girlfriend or family owe you. Lending moves it from your account to 'Money I lent', so it still counts as yours in Wealth and is never spending. When they pay you back, it moves back." /></h2>
         <GlassBtn className="btn btn-primary btn-sm" style={{ marginLeft: 'auto' }} onClick={() => setSheet({ kind: 'lend' })}><HandCoins size={15} /> Lend money</GlassBtn>
       </div>
       <div className="lend-total">

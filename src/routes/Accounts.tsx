@@ -222,7 +222,7 @@ function SetBalanceForm({ account, onDone }: { account: Account; onDone: () => v
     <form onSubmit={(e) => { e.preventDefault(); void save(); }} style={{ display: 'grid', gap: 12 }}>
       <div className="field"><label htmlFor="sb-v">{card ? 'Owed, as the bank shows it' : 'Balance the bank shows today'}</label>
         <input id="sb-v" data-autofocus className="input input-amount" inputMode="decimal" value={raw} onChange={(e) => setRaw(e.target.value)} placeholder={(Math.abs(app) / 100).toLocaleString('en-US')} /></div>
-      <div className="group" style={{ display: 'grid', gap: 4, padding: '10px 12px', borderRadius: 'var(--r-chip)' }}>
+      <div className="group" style={{ display: 'grid', gap: 4, padding: '10px 12px', borderRadius: 'var(--r-small)' }}>
         <span className="small">In the app now: <b className="money">{formatMoney(app, account.currency)}</b></span>
         {diff !== null && <span className="small">Difference: <b className="money" style={{ color: diff === 0 ? 'var(--income)' : 'var(--debt)' }}>{formatMoney(diff, account.currency, { signed: true })}</b> <span className="derived">· derived</span></span>}
         <span className="small faint">Saves today's statement and one adjustment for the difference. Adjustments change the balance only: they're not counted as income or spending.</span>
@@ -257,7 +257,7 @@ function SortUnassignedForm({ account, onDone }: { account: Account; onDone: () 
   }
   return (
     <form onSubmit={(e) => { e.preventDefault(); void save(); }} style={{ display: 'grid', gap: 12 }}>
-      <div className="group" style={{ display: 'grid', gap: 4, padding: '10px 12px', borderRadius: 'var(--r-chip)' }}>
+      <div className="group" style={{ display: 'grid', gap: 4, padding: '10px 12px', borderRadius: 'var(--r-small)' }}>
         <span className="label">Where it came from</span>
         <span className="small">Starting balance on {formatDateCR(account.openingDate)}: <b className="money">{formatMoney(account.openingBalance, account.currency)}</b>{account.openingBalance ? ' (money already in the account when tracking began, never assigned to a fund)' : ''}</span>
         <span className="small">Plus {moves.length} movement{moves.length === 1 ? '' : 's'} in or out of the account without a fund <span className="n">n {moves.length}</span></span>

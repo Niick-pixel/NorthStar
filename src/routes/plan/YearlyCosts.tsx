@@ -78,7 +78,7 @@ export default function YearlyCosts() {
           </Glass>
 
           <Glass strong pad={16} className="rep-card">
-            <h2 className="card-h" style={{ margin: 0 }}>The next 12 months</h2>
+            <h2 className="card-h">The next 12 months</h2>
             <div className="yc-strip" role="list" aria-label="When each cost falls due">
               {plan.strip.map((s) => (
                 <div key={s.month} role="listitem" className={`yc-month ${s.total ? '' : 'empty'}`} aria-label={`${MONTHS_SHORT[Number(s.month.slice(5)) - 1]} ${s.month.slice(0, 4)}: ${s.total ? crc(s.total) : 'nothing due'}`}>
@@ -102,7 +102,7 @@ export default function YearlyCosts() {
               )}
             </Glass>
             <Glass strong pad={16} className="rep-card yc-side">
-              <h2 className="card-h" style={{ margin: 0 }}>Due in the next 60 days</h2>
+              <h2 className="card-h">Due in the next 60 days</h2>
               {!plan.warnings.length ? <p className="small muted" style={{ margin: 0 }}>{plan.next.some((r) => r.days <= 60) ? 'Everything due soon is covered by its fund.' : 'Nothing due in the next 60 days.'}</p> : (
                 <ul className="rq-list">{plan.warnings.map((w) => (
                   <li key={w.cost.id} className="yc-warn"><span className="sw" aria-hidden /><span><b>{w.cost.name}</b> <span className="small faint">{formatDateCR(w.date)} · in {w.days} day{w.days === 1 ? '' : 's'}</span><br />

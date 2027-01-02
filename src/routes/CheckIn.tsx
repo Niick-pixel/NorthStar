@@ -123,7 +123,7 @@ export default function CheckIn() {
       {payday && (
         <Glass pad={18} id="payday" style={{ marginBottom: 16, display: 'grid', gap: 10 }} role="region" aria-label="Payday routine">
           <div style={{ display: 'flex', gap: 10, alignItems: 'baseline', flexWrap: 'wrap' }}>
-            <h2 style={{ margin: 0, fontSize: 18 }}>Payday routine</h2>
+            <h2 className="card-h">Payday routine</h2>
             <span className="small muted">Payday {formatDateCR(payday.payday)} · {payday.done} of {payday.steps.length} done</span>
             {payday.done === payday.steps.length && <Pill tone="income">✓ All done for this quincena</Pill>}
           </div>
@@ -137,7 +137,7 @@ export default function CheckIn() {
 
       {results && (
         <Glass strong pad={20} style={{ marginBottom: 16, display: 'grid', gap: 12 }} role="region" aria-label="Check-in results">
-          <h2 style={{ margin: 0, fontSize: 18 }}>Saved. Here's how the app compares</h2>
+          <h2 className="card-h">Saved. Here's how the app compares</h2>
           {moves.length > 0 && (
             <div className="checkin-moves">
               <b>Money that moved between your accounts</b>

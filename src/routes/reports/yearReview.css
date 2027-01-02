@@ -20,7 +20,7 @@
 .yr-month em { font-style: normal; font-size: 11px; color: var(--text-faint); text-align: center; }
 
 .yr-highlights { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.yr-highlights li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: start; font-size: 13px; line-height: 1.45; padding: 8px 10px; border-radius: 10px; background: var(--card-track, rgb(var(--accent) / .05)); }
+.yr-highlights li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: start; font-size: 13px; line-height: 1.45; padding: 8px 10px; border-radius: var(--r-small); background: var(--card-track, rgb(var(--accent) / .05)); }
 .yr-highlights svg { margin-top: 2px; color: var(--money-out-text, rgb(var(--accent))); }
 
 .yr-debt-top { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

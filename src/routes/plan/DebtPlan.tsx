@@ -7,7 +7,7 @@ import { useMemo } from 'react';
 import { Area, AreaChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { useLedger } from '../../app/data';
 import { usePref } from '../../app/prefs';
-import { Glass, Pill, Segmented } from '../../design/components';
+import { ChoiceCards, Glass, Pill } from '../../design/components';
 import { InfoTip } from '../../design/components/InfoTip';
 import { PageHeader } from '../../ui/Sheet';
 import { debtStatus } from '../../domain/ledger';
@@ -64,10 +64,14 @@ export default function DebtPlan() {
   return (
     <div className="fit">
       <PageHeader title="Payoff plan" sub="Every loan and card in one plan: minimums on all, everything extra to one debt at a time.">
-        <span className="rq-range no-print"><Segmented label="Order" value={kind} onChange={(v) => set({ kind: v })} options={[{ value: 'avalanche', label: 'Highest rate first' }, { value: 'snowball', label: 'Smallest first' }]} /></span>
       </PageHeader>
       <div className="scroll-box fill" tabIndex={0} aria-label="Payoff plan">
         <div className="rq-page">
+          <ChoiceCards label="Order" value={kind} onChange={(v) => set({ kind: v })} options={(['avalanche', 'snowball'] as const).map((k) => {
+            const p = plans[k]; const cheapest = p.totalInterest <= Math.min(plans.avalanche.totalInterest, plans.snowball.totalInterest);
+            return { value: k, title: KIND_LABEL[k], tone: cheapest ? 'good' : 'watch', big: p.months === null ? 'Never' : mLong(shiftMk(thisMk, p.months)),
+              body: <>debt-free · {crc(p.totalInterest)} interest{k === 'snowball' ? ' · clears whole debts sooner' : ' · least interest'}</> };
+          })} />
           {!all.length ? <Glass strong pad={16}><Empty>No debts or card balances to pay off. 🎉</Empty></Glass> : <>
             <Glass strong pad={16} className="rep-card">
               <div className="rq-stats">

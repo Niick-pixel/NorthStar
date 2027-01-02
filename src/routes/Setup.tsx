@@ -40,7 +40,7 @@ export function SetupChecklist() {
   return (
     <div style={{ display: 'grid', gap: 10, alignContent: 'start' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10 }}>
-        <h2 className="card-h" style={{ margin: 0 }}>Get set up</h2>
+        <h2 className="card-h">Get set up</h2>
         <span className="small muted">{done} of {total} done</span>
       </div>
       <div className="bar" aria-hidden><span style={{ width: `${(done / total) * 100}%`, background: 'var(--income)' }} /></div>

@@ -71,7 +71,7 @@ function LockScreen({ onUnlock }: { onUnlock: () => void }) {
       {glassOn && <GlassBackdrop />}
       <main className="lock" aria-label="Northstar Economy is locked">
         <div ref={card} className="glass glass-strong lock-card">
-          <img src={`${import.meta.env.BASE_URL}icon.png`} alt="" width={72} height={72} style={{ borderRadius: 18 }} />
+          <img src={`${import.meta.env.BASE_URL}icon.png`} alt="" width={72} height={72} style={{ borderRadius: 'var(--r-inset)' }} />
           <h1 style={{ margin: 0, fontSize: 26 }}>Northstar Economy is locked</h1>
           <form onSubmit={(e) => { e.preventDefault(); void submit(); }} style={{ display: 'grid', gap: 10, width: '100%' }}>
             <label htmlFor="lock-pin" className="small muted">PIN</label>

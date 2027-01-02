@@ -29,8 +29,18 @@
   --shadow-panel: 0 2px 6px rgb(var(--shadow-rgb) / .14), 0 40px 88px -24px rgb(var(--shadow-rgb) / .24);
 
   /* radii */
-  --r-card: calc(17px * var(--rk)); --r-chip: calc(12px * var(--rk)); --r-group: calc(15px * var(--rk));
-  --r-dialog: calc(25px * var(--rk)); --r-input: calc(12px * var(--rk)); --r-pill: 999px;
+  /* v0.66 One radius scale, concentric (an inner corner = the outer one minus the gap between them). Every
+     border-radius in the app is one of these, a full pill/circle, 0, or a micro radius (≤ 6px) on tiny marks.
+     radius.test.ts fails the build otherwise. Controls (buttons, inputs, selects, switches, chips, tabs) are pills. */
+  --r-pill: 999px;
+  --ctl-h: 36px; --ctl-h-sm: 30px;      /* v0.66 every control: buttons, inputs, selects, switch tracks (30 px: small buttons, table rows) */
+  --r-window: calc(32px * var(--rk));   /* dialogs, sheets, the Today drawer */
+  --r-card: calc(24px * var(--rk));     /* cards, the sidebar, menus */
+  --r-field: calc(18px * var(--rk));    /* multi-line text boxes, drop zones */
+  --r-inset: calc(16px * var(--rk));    /* a box inside a card (card 24 − 8 gap), choice cards */
+  --r-small: calc(12px * var(--rk));    /* rows, thumbnails, tooltips, icon tiles */
+  /* Old names, kept so nothing breaks: */
+  --r-dialog: var(--r-window); --r-group: var(--r-pill); --r-chip: var(--r-small); --r-input: var(--r-pill);
 
   /* ── aliases for older styles (all derived from the tokens above) ── */
   --text-2: var(--text-dim); --text-3: var(--text-faint);
@@ -65,7 +75,7 @@ body {
 }
 h1, h2, h3, .display { font-family: var(--font-display); }
 .tabular, .money, .num, input[inputmode="decimal"], input[inputmode="numeric"] { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
-:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; border-radius: 8px; }
+:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; border-radius: var(--r-small); }
 .small { font-size: 11.5px; }
 .muted { color: var(--text-dim); }
 .faint { color: var(--text-faint); }
@@ -93,7 +103,7 @@ h1, h2, h3, .display { font-family: var(--font-display); }
 .glass-strong { background: var(--glass-fill-strong); }
 .glass .glass, .group { box-shadow: none; background: var(--glass-fill); border: 1px solid var(--glass-stroke); }
 .glass .glass::before { display: none; }
-.panel { box-shadow: var(--shadow-panel); border-radius: var(--r-dialog); background: var(--glass-fill-strong); }
+.panel { box-shadow: var(--shadow-panel); border-radius: var(--r-window); background: var(--glass-fill-strong); }
 :root[data-transparency="reduced"] { --glass-fill: var(--bg-raised); --glass-fill-strong: var(--bg-raised); }
 @media (prefers-reduced-transparency: reduce) { :root { --glass-fill: var(--bg-raised); --glass-fill-strong: var(--bg-raised); } }
 /* Optional frosted look (Settings → Appearance): blur behind panels. */
@@ -102,7 +112,7 @@ h1, h2, h3, .display { font-family: var(--font-display); }
 /* ───────────────────────── Buttons ───────────────────────── */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  height: 32px; padding: 0 14px; border-radius: var(--r-pill);
+  height: var(--ctl-h); padding: 0 15px; border-radius: var(--r-pill);
   font: 600 12.5px/1 var(--font-sans); letter-spacing: -0.005em; cursor: pointer; white-space: nowrap;
   border: 1px solid var(--glass-stroke); color: var(--text); background: var(--glass-fill-strong);
   box-shadow: inset 0 1px 0 var(--glass-edge), 0 1px 2px rgb(var(--shadow-rgb) / .10);
@@ -115,7 +125,7 @@ h1, h2, h3, .display { font-family: var(--font-display); }
 .btn-danger { background: rgb(var(--loss)); color: var(--on-accent); border-color: transparent; }
 .btn-ghost { background: transparent; border-color: transparent; box-shadow: none; }
 .btn-ghost:hover { background: rgb(var(--accent) / .08); }
-.btn-sm { height: 26px; padding: 0 10px; font-size: 11.5px; }
+.btn-sm { height: var(--ctl-h-sm); padding: 0 12px; font-size: 12px; }
 .btn-lg { height: 38px; padding: 0 18px; font-size: 13.5px; }
 .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
 [data-motion='off'] .btn { transition: none; } [data-motion='off'] .btn:active { transform: none; }
@@ -127,11 +137,11 @@ kbd, .keycap { display: inline-grid; place-items: center; min-width: 16px; heigh
 .field > label, .field-label { font-size: 10.5px; font-weight: 650; text-transform: uppercase; letter-spacing: .075em; color: var(--text-faint); display: flex; align-items: center; gap: 6px; }
 .req { color: rgb(var(--accent)); text-transform: none; letter-spacing: 0; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
 .req::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
-.missing-flash { animation: missing 0.9s ease 2; border-radius: var(--r-group); }
+.missing-flash { animation: missing 0.9s ease 2; border-radius: var(--r-inset); }
 @keyframes missing { 0%, 100% { box-shadow: none; } 40% { box-shadow: 0 0 0 2px rgb(var(--loss) / .55); } }
 .input {
   width: 100%; min-width: 0; box-sizing: border-box;
-  height: 32px; padding: 0 11px; border-radius: var(--r-input);
+  height: var(--ctl-h); padding: 0 14px; border-radius: var(--r-pill);
   background: var(--glass-fill); border: 1px solid var(--glass-stroke); color: var(--text);
   font: 500 13px var(--font-sans); outline: none;
   box-shadow: inset 0 1px 2px rgb(var(--shadow-rgb) / .05);
@@ -142,14 +152,14 @@ kbd, .keycap { display: inline-grid; place-items: center; min-width: 16px; heigh
 .input[aria-invalid="true"] { border-color: rgb(var(--loss)); }
 .input-amount { height: 44px; font-size: 24px; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 select.input { padding-right: 28px; }
-textarea.input { height: auto; padding: 8px 11px; resize: none; }
+textarea.input { height: auto; padding: 9px 14px; resize: none; }
 
 .pill { display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 8px; border-radius: var(--r-pill); font: 600 11px var(--font-sans); }
 
 /* Segmented (also used by ChipGroup): glass container, options that wrap rather than shrink,
    the selected option is a tinted pill with an inset ring. */
-.segmented { display: inline-flex; flex-wrap: wrap; padding: 3px; gap: 2px; border-radius: var(--r-group); background: var(--glass-fill); border: 1px solid var(--glass-stroke); max-width: 100%; }
-.segmented button { position: relative; flex: 1 0 auto; height: 26px; padding: 0 11px; border: 0; border-radius: calc(var(--r-group) - 3px); background: transparent; color: var(--text-dim); font: 600 12px var(--font-sans); cursor: pointer; z-index: 0; }
+.segmented { display: inline-flex; flex-wrap: wrap; padding: 3px; gap: 2px; border-radius: var(--r-pill); background: var(--glass-fill); border: 1px solid var(--glass-stroke); max-width: 100%; }
+.segmented button { position: relative; flex: 1 0 auto; height: calc(var(--ctl-h) - 8px); padding: 0 13px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--text-dim); font: 600 12px var(--font-sans); cursor: pointer; z-index: 0; }
 .segmented button:hover { color: var(--text); }
 .segmented button[aria-checked="true"] { color: rgb(var(--tone, var(--accent))); }
 .seg-pill { position: absolute; inset: 0; border-radius: inherit; background: rgb(var(--tone, var(--accent)) / .14); box-shadow: inset 0 0 0 1px rgb(var(--tone, var(--accent)) / .38); z-index: -1; }

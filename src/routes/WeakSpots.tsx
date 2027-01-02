@@ -243,7 +243,7 @@ function KeywordPanel({ keywords, onChange, unclassified, customAreas, onNewArea
   const labelOf = (id: string) => AREAS.find((a) => a.id === id)?.label ?? customAreas.find((a) => a.id === id)?.label ?? (id.startsWith('cat:') ? l.category.get(id.slice(4))?.name : undefined) ?? id;
   return (
     <Glass strong pad={14} className="ws-kw">
-      <h2 className="card-h" style={{ margin: 0 }}>Keywords <InfoTip text="How purchases are sorted: the description is matched against these words (yours first, then the built-in list; the longest match wins). No match: the category decides. Send a shop to one of your categories, a type of purchase, or an area you create." /></h2>
+      <h2 className="card-h">Keywords <InfoTip text="How purchases are sorted: the description is matched against these words (yours first, then the built-in list; the longest match wins). No match: the category decides. Send a shop to one of your categories, a type of purchase, or an area you create." /></h2>
       <form className="ws-kw-add" onSubmit={(e) => { e.preventDefault(); add(kw, area); setKw(''); }}>
         <input className="input" aria-label="Word or shop name" placeholder="Word or shop, e.g. Lulu" value={kw} onChange={(e) => setKw(e.target.value)} />
         <AreaSelect label="Send to" value={area} onChange={setArea} customAreas={customAreas} onNewArea={onNewArea} />

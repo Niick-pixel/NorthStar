@@ -91,7 +91,7 @@ export default function Debts() {
         <Glass strong pad={20} className="debts-panel">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, flexWrap: 'wrap' }}>
             <div>
-              <h2 className="card-h" style={{ margin: 0 }}>Money I owe <InfoTip text="Loans and people you owe. Edit one to change its amount, rate or monthly payment; delete one you added by mistake; mark it paid off when it ends." /></h2>
+              <h2 className="card-h">Money I owe <InfoTip text="Loans and people you owe. Edit one to change its amount, rate or monthly payment; delete one you added by mistake; mark it paid off when it ends." /></h2>
               <div className="money" style={{ fontSize: 30, fontWeight: 780, color: 'var(--debt)' }} title="Still to pay: what you owe minus the money already set aside for it">{formatMoney(Math.max(0, totalOwed - setAsideAll), 'CRC')}</div>
               <div className="small muted">{setAsideAll > 0 ? <>still to pay · {formatMoney(totalOwed, 'CRC')} owed on {active.length} debt{active.length === 1 ? '' : 's'} − {formatMoney(setAsideAll, 'CRC')} already set aside</> : <>owed on {active.length} debt{active.length === 1 ? '' : 's'}</>}</div>
             </div>
@@ -109,7 +109,7 @@ export default function Debts() {
         </Glass>
 
         {loans.length > 0 && <Glass strong style={{ display: 'grid', gap: 12 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}><h2 style={{ margin: 0, fontSize: 18 }}>Self-loans to replenish</h2><GlassBtn className="btn btn-sm" style={{ marginLeft: 'auto' }} onClick={() => setSheet({ kind: 'loan' })}>+ Self-loan</GlassBtn></div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}><h2 className="card-h">Self-loans to replenish</h2><GlassBtn className="btn btn-sm" style={{ marginLeft: 'auto' }} onClick={() => setSheet({ kind: 'loan' })}>+ Self-loan</GlassBtn></div>
           <p className="small muted" style={{ margin: 0 }}>Money borrowed from your own savings. Not counted as debt in net worth, because the savings balance already shows it's gone. Deposits in a "Replenish" savings category count toward the oldest open loan first.</p>
           <table className="table"><thead><tr><th>What</th><th className="num">Borrowed</th><th className="num">Put back</th><th className="num">To replenish</th><th>Plan</th><th /></tr></thead>
             <tbody>{loans.map((p) => (

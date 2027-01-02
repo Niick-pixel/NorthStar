@@ -74,13 +74,13 @@ export default function Import() {
       {step === 'review' && plan && (
         <div style={{ display: 'grid', gap: 16 }}>
           <Glass strong>
-            <h2 style={{ marginTop: 0, fontSize: 18 }}>What I found in {plan.fileName}</h2>
+            <h2 className="card-h" style={{ marginBottom: 10 }}>What I found in {plan.fileName}</h2>
             <table className="table"><thead><tr><th>Sheet</th><th>Used as</th><th>Detail</th></tr></thead>
               <tbody>{plan.detected.map((d) => <tr key={d.sheet}><td>{d.sheet}</td><td>{d.role === 'Ignored' ? <span className="muted">Ignored</span> : d.role}</td><td className="muted">{d.detail}</td></tr>)}</tbody></table>
           </Glass>
 
           <Glass strong>
-            <h2 style={{ marginTop: 0, fontSize: 18 }}>Check against your Tracker</h2>
+            <h2 className="card-h" style={{ marginBottom: 10 }}>Check against your Tracker</h2>
             <p className="small muted" style={{ marginTop: 0 }}>The imported movements, totalled by the app's own rules, compared with your Tracker sheet's formulas.</p>
             <div style={{ overflowX: 'auto' }}>
               <table className="table">
@@ -96,7 +96,7 @@ export default function Import() {
           </Glass>
 
           <Glass strong>
-            <h2 style={{ marginTop: 0, fontSize: 18 }}>Category mapping</h2>
+            <h2 className="card-h" style={{ marginBottom: 10 }}>Category mapping</h2>
             <div style={{ overflowX: 'auto' }}>
               <table className="table">
                 <thead><tr><th>In workbook</th><th>Rows</th><th>Goes to</th></tr></thead>
@@ -122,7 +122,7 @@ export default function Import() {
             const pots = plan.pots.filter((p) => p.accountId === o.accountId && !p.archived);
             return (
               <Glass strong key={o.accountId} style={{ display: 'grid', gap: 10 }}>
-                <h2 style={{ margin: 0, fontSize: 18 }}>Starting balance of {o.accountName}</h2>
+                <h2 className="card-h">Starting balance of {o.accountName}</h2>
                 <p className="small muted" style={{ margin: 0, maxWidth: 720 }}>Your Net Worth sheet says this account had {formatMoney(o.amount, 'CRC')} when the app starts counting it ({formatDateCR(o.date)}). The workbook doesn't say whose money that was, so without an answer it would show as "not in a fund". {o.why}</p>
                 <ChipGroup<string> label={`Where do those ${formatMoney(o.amount, 'CRC')} belong?`} value={opening[o.accountId] ?? o.suggestion} onChange={(v) => v && setOpening((x) => ({ ...x, [o.accountId]: v }))}
                   options={[...pots.map((p) => ({ value: p.id, label: `In ${p.name}` })), { value: 'drop', label: 'Already in my savings rows: leave it out' }, { value: 'leave', label: 'Not sure: keep it outside the funds' }]} />
@@ -131,7 +131,7 @@ export default function Import() {
           })}
 
           <Glass strong>
-            <h2 style={{ marginTop: 0, fontSize: 18 }}>Validation report</h2>
+            <h2 className="card-h" style={{ marginBottom: 10 }}>Validation report</h2>
             <ul style={{ margin: 0, paddingLeft: 0, listStyle: 'none', display: 'grid', gap: 8 }}>
               {plan.issues.map((x, i) => (
                 <li key={i} style={{ display: 'flex', gap: 10, alignItems: 'baseline' }}>
@@ -162,7 +162,7 @@ export default function Import() {
 
       {l.batches.length > 0 && (
         <section style={{ marginTop: 28 }}>
-          <h2 style={{ fontSize: 15, color: 'var(--text-2)', textTransform: 'uppercase', letterSpacing: '.06em' }}>Import history</h2>
+          <h2 className="card-h">Import history</h2>
           <Glass pad={8}>
             <table className="table"><tbody>{l.batches.map((b) => (
               <tr key={b.id}>

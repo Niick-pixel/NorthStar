@@ -81,14 +81,14 @@ export default function Calculators() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', gap: 16, alignItems: 'start' }}>
         {tab === 'cdp' && <>
           <Glass strong style={{ display: 'grid', gap: 12 }}>
-            <h2 style={{ margin: 0, fontSize: 18 }}>Certificado a plazo (CDP)</h2>
+            <h2 className="card-h">Certificado a plazo (CDP)</h2>
             <Field id="cdp-a" label="Amount" value={cdpAmt} onChange={setCdpAmt} />
             <Field id="cdp-d" label="Days" value={cdpDays} onChange={setCdpDays} hint="30, 90, 180, 360…" />
             <RateField id="cdp-r" label="Annual rate %" rate={rates.cdpAnnualRatePct} verified={rates.cdpVerifiedOn} onRate={(n) => void setRates({ ...rates, cdpAnnualRatePct: n })} onVerified={(d) => void setRates({ ...rates, cdpVerifiedOn: d })} />
             <Field id="cdp-w" label="Tax withheld on interest %" value={String(rates.withholdingPct)} onChange={(v) => void setRates({ ...rates, withholdingPct: num(v) })} hint="Default 15%. Confirm what applies to your instrument." />
           </Glass>
           <Glass strong style={{ display: 'grid', gap: 8 }}>
-            <h2 style={{ margin: 0, fontSize: 18 }}>Result</h2>
+            <h2 className="card-h">Result</h2>
             {!rates.cdpAnnualRatePct ? <p className="muted">Enter the rate the bank offers you.</p> : <>
               <Row k="Gross interest (amount × rate × days / 360)" v={formatMoney(c.gross, 'CRC')} />
               <Row k={`Withholding ${rates.withholdingPct}%`} v={`−${formatMoney(c.withholding, 'CRC')}`} />
@@ -102,7 +102,7 @@ export default function Calculators() {
 
         {tab === 'programmed' && <>
           <Glass strong style={{ display: 'grid', gap: 12 }}>
-            <h2 style={{ margin: 0, fontSize: 18 }}>Programmed savings</h2>
+            <h2 className="card-h">Programmed savings</h2>
             <p className="small muted" style={{ margin: 0 }}>Like a goal-savings plan: fixed deposits, interest capitalised daily.</p>
             <Field id="ps-m" label="Monthly amount" value={pMonthly} onChange={setPMonthly} />
             <Field id="ps-t" label="Term (months)" value={pMonths} onChange={setPMonths} />
@@ -110,7 +110,7 @@ export default function Calculators() {
             <label style={{ display: 'flex', gap: 8, alignItems: 'center' }}><input type="checkbox" checked={pTax} onChange={(e) => setPTax(e.target.checked)} /> Withhold {rates.withholdingPct}% tax on interest</label>
           </Glass>
           <Glass strong style={{ display: 'grid', gap: 10 }}>
-            <h2 style={{ margin: 0, fontSize: 18 }}>By deposit frequency</h2>
+            <h2 className="card-h">By deposit frequency</h2>
             {!rates.programmedAnnualRatePct && <p className="muted small" style={{ margin: 0 }}>Enter a rate to see the interest.</p>}
             <table className="table">
               <thead><tr><th>Deposits</th><th className="num">You put in</th><th className="num">Interest</th><th className="num">Final</th><th className="num">vs monthly</th></tr></thead>
@@ -126,13 +126,13 @@ export default function Calculators() {
 
         {tab === 'loan' && <>
           <Glass strong style={{ display: 'grid', gap: 12 }}>
-            <h2 style={{ margin: 0, fontSize: 18 }}>Loan payoff</h2>
+            <h2 className="card-h">Loan payoff</h2>
             <Field id="l-b" label="Balance owed" value={lBal} onChange={setLBal} />
             <div className="grid2"><Field id="l-r" label="Annual rate %" value={lRate} onChange={setLRate} /><Field id="l-p" label="Monthly payment" value={lPay} onChange={setLPay} /></div>
             <Field id="l-x" label="Extra per month (optional)" value={lExtra} onChange={setLExtra} />
           </Glass>
           <Glass strong style={{ display: 'grid', gap: 8 }}>
-            <h2 style={{ margin: 0, fontSize: 18 }}>Result</h2>
+            <h2 className="card-h">Result</h2>
             {loan.never ? <Pill tone="expense">The payment doesn't cover the monthly interest. It never gets paid off.</Pill> : <>
               <Row k="Months" v={loan.months} strong />
               <Row k="Paid off on" v={loan.payoffDate ? formatDateCR(loan.payoffDate) : '—'} />
@@ -147,13 +147,13 @@ export default function Calculators() {
 
         {tab === 'whatif' && <>
           <Glass strong style={{ display: 'grid', gap: 12 }}>
-            <h2 style={{ margin: 0, fontSize: 18 }}>What if I save more?</h2>
+            <h2 className="card-h">What if I save more?</h2>
             <Field id="w-x" label="Extra saved per month" value={wExtra} onChange={setWExtra} />
             <div className="grid2"><Field id="w-m" label="For (months)" value={wMonths} onChange={setWMonths} /><Field id="w-r" label="Annual rate % (0 if just a savings account)" value={wRate} onChange={setWRate} /></div>
             <Field id="w-t" label="Reach a target (optional)" value={wTarget} onChange={setWTarget} hint="e.g. 6 months of essentials" />
           </Glass>
           <Glass strong style={{ display: 'grid', gap: 8 }}>
-            <h2 style={{ margin: 0, fontSize: 18 }}>Result</h2>
+            <h2 className="card-h">Result</h2>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}><Money amount={fv.final} size={34} weight={800} tone="savings" /><span className="muted small">after {num(wMonths)} months</span></div>
             <Row k="You put in" v={formatMoney(fv.contributed, 'CRC')} />
             <Row k="Interest" v={formatMoney(fv.interest, 'CRC')} />
@@ -187,7 +187,7 @@ function FxCalculator() {
   return (
     <>
       <Glass strong style={{ display: 'grid', gap: 12 }}>
-        <h2 style={{ margin: 0, fontSize: 18 }}>Dollars ↔ colones</h2>
+        <h2 className="card-h">Dollars ↔ colones</h2>
         <Segmented<'USD' | 'CRC'> label="Direction" value={dir} onChange={setDir} options={[{ value: 'USD', label: '$ → ₡' }, { value: 'CRC', label: '₡ → $' }]} />
         <Field id="fx-amt" label={dir === 'USD' ? 'Dollars' : 'Colones'} value={raw} onChange={setRaw} />
         <div className="grid2">
@@ -196,7 +196,7 @@ function FxCalculator() {
         </div>
       </Glass>
       <Glass strong style={{ display: 'grid', gap: 8 }}>
-        <h2 style={{ margin: 0, fontSize: 18 }}>Result</h2>
+        <h2 className="card-h">Result</h2>
         <b className="money" style={{ fontSize: 34 }}>{out ? formatMoney(out, dir === 'USD' ? 'CRC' : 'USD', { decimals: 2 }) : '—'}</b>
         <span className="small muted">Set the rate source and your BCCR token in Settings → Exchange rates.</span>
       </Glass>

@@ -26,7 +26,7 @@ function Frame({ title, sub, children, table }: { title: string; sub?: ReactNode
 }
 
 const Tip = ({ title, rows }: { title: string; rows: [string, string, string?][] }) => (
-  <div className="glass glass-strong" style={{ padding: '10px 14px', borderRadius: 14, fontSize: 13, minWidth: 180 }}>
+  <div className="glass glass-strong" style={{ padding: '10px 14px', borderRadius: 'var(--r-small)', fontSize: 13, minWidth: 180 }}>
     <div style={{ fontWeight: 700, marginBottom: 6 }}>{title}</div>
     {rows.map(([k, v, c]) => (
       <div key={k} style={{ display: 'flex', gap: 8, alignItems: 'center' }}>

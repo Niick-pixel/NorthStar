@@ -7,7 +7,7 @@
 .wi-chart-card { grid-template-rows: auto minmax(320px, 1fr) auto; }
 .wi-chart { min-height: 320px; height: 100%; }
 .wi-summary { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 13.5px; line-height: 1.4; }
-.wi-summary li { padding: 6px 10px; border-radius: 10px; background: rgb(var(--accent) / .05); }
+.wi-summary li { padding: 6px 10px; border-radius: var(--r-small); background: rgb(var(--accent) / .05); }
 .wi-summary li:first-child { font-weight: 650; }
 .wi-controls { gap: 12px !important; }
 .wi-group { border: 0; padding: 0 0 10px; margin: 0; display: grid; gap: 6px; border-bottom: 1px solid var(--glass-hairline); min-width: 0; }
@@ -27,7 +27,7 @@
 .wi-preset-list { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
 .wi-preset-list li { display: inline-flex; align-items: center; gap: 2px; }
 .wi-rows { display: grid; gap: 1px; overflow-x: auto; }
-.wi-row { display: grid; grid-template-columns: minmax(130px, 1.3fr) repeat(5, minmax(90px, 1fr)) minmax(120px, 1.1fr); gap: 10px; align-items: center; padding: 6px 8px; border-radius: 8px; font-size: 13.5px; }
+.wi-row { display: grid; grid-template-columns: minmax(130px, 1.3fr) repeat(5, minmax(90px, 1fr)) minmax(120px, 1.1fr); gap: 10px; align-items: center; padding: 6px 8px; border-radius: var(--r-small); font-size: 13.5px; }
 .wi-row:not(.wi-headrow):hover { background: rgb(var(--accent) / .05); }
 .wi-headrow { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-faint); font-weight: 650; border-bottom: 1px solid var(--glass-hairline); border-radius: 0; }
 .wi-row .r { text-align: right; }
@@ -50,7 +50,7 @@
 .dl-row .r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .dl-row.total { border-top: 1px solid var(--glass-hairline); font-weight: 650; padding-top: 8px; }
 .dl-words { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; line-height: 1.45; }
-.dl-words li { padding: 8px 12px; border-radius: 10px; background: rgb(var(--accent) / .05); }
+.dl-words li { padding: 8px 12px; border-radius: var(--r-small); background: rgb(var(--accent) / .05); }
 .dl-words li.tone-warn { background: rgb(var(--amber) / .12); }
 .dl-top { align-items: stretch; }
 .dl-rate { grid-template-rows: auto minmax(200px, 1fr) auto; }
