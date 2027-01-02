@@ -88,7 +88,6 @@ export function ChipGroup<T extends string | number>(props: Single<T> | Multi<T>
             <motion.button key={String(o.value)} type="button" data-lq={props.multi ? undefined : ''} className={`chipopt ${on ? 'on' : ''}`} disabled={disabled} title={o.hint}
               style={{ ['--tone' as string]: TONE[o.tone ?? 'accent'] }}
               role={props.multi ? undefined : 'radio'} aria-checked={props.multi ? undefined : on} aria-pressed={props.multi ? on : undefined}
-              whileTap={rm || !props.multi ? undefined : { scale: 0.97 }} transition={SPRING.snappy}
               tabIndex={props.multi ? 0 : on || (props.value === null && n === 0) ? 0 : -1}
               onClick={() => toggle(o.value)}>
               {on && props.multi && <motion.span className="seg-pill"

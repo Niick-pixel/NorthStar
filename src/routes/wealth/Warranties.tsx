@@ -1,3 +1,5 @@
+import { useOpenParam } from '../../app/openParam';
+import { ItemMenu } from '../../design/components/ItemMenu';
 /**
  * Wealth → Warranties: receipts and warranties. What you bought, where, when, for how much (linked to its
  * movement if you like), how long the warranty lasts, and a photo of the receipt. The list lives in the
@@ -5,7 +7,7 @@
  * device only: that table is never synced and never in a backup file. Date math in domain/warranties.ts.
  */
 import { useEffect, useMemo, useState } from 'react';
-import { Camera, ImageOff, Lock, Pencil, Trash2 } from 'lucide-react';
+import { Camera, ImageOff, Lock } from 'lucide-react';
 import { useLedger } from '../../app/data';
 import { usePref } from '../../app/prefs';
 import { db } from '../../db/db';
@@ -66,6 +68,7 @@ export default function Warranties() {
   const today = todayISO();
   const [pref, setPref] = usePref('warranties');
   const [edit, setEdit] = useState<Warranty | 'new' | null>(null);
+  useOpenParam(pref.items, (w) => w.id, setEdit);
   const [view, setView] = useState<Warranty | null>(null);
   const [toast, setToast] = useState<{ msg: string; undo?: () => void; sweep?: boolean } | null>(null);
   const rows = useMemo(() => sortWarranties(pref.items, today), [pref.items, today]);
@@ -171,8 +174,7 @@ function Row({ w, s, photo, linked, onView, onEdit, onRemove }: { w: Warranty; s
         {s.state !== 'none' && <span className="wx-track" aria-hidden><i className={s.state === 'soon' ? 'soon' : ''} style={{ width: `${s.elapsed * 100}%` }} /></span>}
       </span>
       <span role="cell" className="wr-act">
-        <button className="icon-btn" aria-label={`Edit ${w.item}`} title="Edit" onClick={onEdit}><Pencil size={15} /></button>
-        <button className="icon-btn" aria-label={`Remove ${w.item}`} title="Remove" onClick={onRemove}><Trash2 size={15} /></button>
+        <ItemMenu name={w.item} onEdit={onEdit} onRemove={onRemove} />
       </span>
     </div>
   );

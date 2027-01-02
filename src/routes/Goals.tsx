@@ -1,8 +1,11 @@
+import { useOpenParam } from '../app/openParam';
 import { useMemo, useState } from 'react';
 import { useLedger } from '../app/data';
 import { usePref } from '../app/prefs';
 import { Glass, Money, Pill } from '../design/components';
 import { PageHeader, Sheet } from '../ui/Sheet';
+import { ItemMenu } from '../design/components/ItemMenu';
+import { removeAudited } from '../app/undo';
 import { goalProgress } from '../domain/goals';
 import { computeTracker } from '../domain/tracker';
 import { newId, saveGoal } from '../db/repo';
@@ -20,6 +23,7 @@ export default function Goals() {
   const [rateTarget, setRateTarget] = usePref('savingsRateTarget');
   const [payroll, setPayroll] = usePref('payroll');
   const [edit, setEdit] = useState<Goal | 'new' | null>(null);
+  useOpenParam(l.goals, (g) => g.id, setEdit);
   const [editPayroll, setEditPayroll] = useState(false);
   const t = useMemo(() => computeTracker(year, l.transactions, l.categories, l.budgets, l.flowCtx), [l, year]);
   const rate = t.ytd.income ? t.ytd.saved / t.ytd.income : 0;
@@ -80,7 +84,7 @@ export default function Goals() {
               <Glass key={g.id} style={{ display: 'grid', gap: 8 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
                   <div><b>{g.name}</b><div className="small muted">{where}</div></div>
-                  <button className="btn btn-sm btn-ghost" onClick={() => setEdit(g)}>Edit</button>
+                  <ItemMenu name={g.name} onEdit={() => setEdit(g)} onRemove={() => removeAudited(`Removed “${g.name}”`, () => saveGoal({ ...g, archived: true }))} />
                 </div>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}><Money amount={p.current} size={26} weight={800} /><span className="muted small">of {formatMoney(g.target, 'CRC')}</span></div>
                 <div className="bar" role="img" aria-label={`${Math.round(p.pct * 100)}%`}><span style={{ width: `${p.pct * 100}%`, background: 'var(--savings)' }} /></div>

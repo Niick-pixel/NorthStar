@@ -431,3 +431,10 @@ export async function unpostOccurrence(r: RecurringRule, date: string, d = db) {
   await deleteTransaction(recurringTxId(r.id, date), d);
   await skipOccurrence(r, date, d);
 }
+
+/** Undo every audited change made after `mark` (from `lastAuditId()` taken before the change), newest first.
+ *  Used by Remove + Undo (v0.65): a removal may touch several records (a big buy and its fund). */
+export async function undoSince(mark: number | undefined, d = db) {
+  const entries = await d.audit.where('id').above(mark ?? 0).reverse().toArray();
+  for (const e of entries) if (e.id !== undefined) await undoAudit(e.id, d);
+}

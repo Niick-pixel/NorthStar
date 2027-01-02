@@ -346,17 +346,13 @@ a.lg-card:hover { transform: translateY(-1px); }
 .today-panel { transform-origin: 100% 50%; }
 .sheet:not(.sheet-wide) { transform-origin: 50% 40%; }
 
-/* v0.57 Glass you touch gives: a button swells a little under the pointer and squashes like a drop when pressed,
-   then springs back with the kit's own wobble (the linear() curve from glass.css). Capsules and rows give under the
-   finger the same way. Transform only, on the glass itself (never a parent filter, rule 6). */
-:root:not([data-motion="off"]) :is(button.lg, a.lg, .lg-capsule.lg, .month-pill.lg, .topnav-left.lg, .lq-floating) {
-  transition: transform .6s linear(0, .32 8%, .9 20%, 1.14 30%, 1.1 38%, .98 52%, .97 60%, 1.005 78%, 1), background-color .35s, color .35s !important;
+/* v0.65 Nothing bounces. Glass never swells, squashes or wobbles under the pointer: the kit's own button.lg:active
+   squash and its wobbly linear() transition are overridden here (kit files are never edited). Pressing only lets the
+   kit's light gather under the finger (its ::after), which doesn't move anything. */
+:is(button.lg, a.lg, .lg-capsule.lg, .month-pill.lg, .topnav-left.lg, .lq-floating),
+:is(button.lg, a.lg, .lg-capsule.lg, .month-pill.lg, .topnav-left.lg, .lq-floating):is(:hover, :active, :has(:active)) {
+  transform: none !important; transition: background-color .2s, color .2s !important;
 }
-:root:not([data-motion="off"]) :is(button.lg, a.lg):hover { transform: scale(1.035); }
-:root:not([data-motion="off"]) :is(button.lg, a.lg):active { transform: scale(1.08, .92); transition-duration: .1s !important; }
-:root:not([data-motion="off"]) :is(.lg-capsule.lg, .month-pill.lg, .topnav-left.lg):has(:is(button, a):active) { transform: scale(1.025, .965); transition-duration: .1s !important; }
-:root:not([data-motion="off"]) .lq-floating:has([data-lq]:active) { transform: scale(1.018, .96); transition-duration: .1s !important; }
-@media (prefers-reduced-motion: reduce) { :is(button.lg, a.lg, .lg-capsule.lg, .month-pill.lg, .topnav-left.lg, .lq-floating) { transform: none !important; } }
 
 /* ═══ v0.58 Glass you can see ═══ */
 /* Main buttons inside pages and dialogs: the app's night blue, like + Add and "Set up", not black. */
@@ -379,7 +375,7 @@ a.lg-card:hover { transform: translateY(-1px); }
     box-shadow: 0 3px 9px rgb(20 30 60 / .13), inset 0 0 0 .5px rgb(20 30 60 / .1), inset 0 2px 3px rgb(255 255 255 / .85), inset 0 -8px 14px -8px rgb(20 30 60 / .16), inset 0 0 22px rgb(255 255 255 / .28);
   }
 }
-/* Things you press give a little and spring back; cards you can open catch the light. */
-:root:not([data-motion="off"]) .btn:not(.lg) { transition: transform .5s linear(0, .32 8%, .9 20%, 1.14 30%, 1.1 38%, .98 52%, .97 60%, 1.005 78%, 1), background-color .2s, color .2s, box-shadow .2s; }
-:root:not([data-motion="off"]) .btn:not(.lg):not(:disabled):active { transform: scale(1.05, .93); transition-duration: .09s; }
-@media (prefers-reduced-motion: reduce) { :root .btn:not(.lg):not(:disabled):active { transform: none; } }
+/* v0.65 A pressed button darkens a touch instead of squashing; nothing moves. */
+.btn:not(.lg) { transition: background-color .15s, color .15s, box-shadow .15s, filter .12s; }
+.btn:not(.lg):not(:disabled):active { transform: none; filter: brightness(.93); }
+:root[data-theme="dark"] .btn:not(.lg):not(:disabled):active { filter: brightness(1.12); }

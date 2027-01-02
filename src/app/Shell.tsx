@@ -1,12 +1,13 @@
 import { Link, NavLink, useLocation, useOutlet } from 'react-router-dom';
 import { ThemeStudio, useThemeStudio } from './ThemeStudio';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Search, Settings as SettingsIcon, Plus, Sparkles, LayoutDashboard, Gauge, ArrowLeftRight, PieChart, Menu } from 'lucide-react';
+import { Search, Settings as SettingsIcon, Plus, LayoutDashboard, Gauge, ArrowLeftRight, PieChart, Menu } from 'lucide-react';
 import { useSync, chooseFolder, suggestedFolder } from '../sync';
 import { isTauri } from '../sync/backends';
 import { checkForUpdate, type UpdateInfo } from '../sync/updater';
 import { UpdateBanner } from './UpdateBanner';
 import { Toast } from '../ui/Sheet';
+import type { UndoOffer } from './undo';
 import { ago } from '../routes/Settings';
 import { useCalendar, usePendingReminders } from './useRecurring';
 import { usePref } from './prefs';
@@ -73,6 +74,8 @@ export default function Shell() {
   const [update, setUpdate] = useState<UpdateInfo | null>(null);
   const [dismissed, setDismissed] = useState(false);
   const [note, setNote] = useState<string | null>(null);
+  const [undoOffer, setUndoOffer] = useState<(UndoOffer & { n: number }) | null>(null);
+  useEffect(() => { const on = (e: Event) => { setNote(null); setUndoOffer({ ...(e as CustomEvent<UndoOffer>).detail, n: Date.now() }); }; window.addEventListener('northstar:undo', on); return () => window.removeEventListener('northstar:undo', on); }, []);
   // When the window is hidden in the tray, a message becomes a Windows notification instead.
   useEffect(() => { const on = (e: Event) => { const msg = (e as CustomEvent<string>).detail; setNote(msg); void windowHidden().then(async (h) => { if (h && (await notificationsAllowed())) await send('Northstar Economy', msg); }); }; window.addEventListener('northstar:toast', on); return () => window.removeEventListener('northstar:toast', on); }, []);
   const [notify] = usePref('notifyBills');
@@ -172,7 +175,6 @@ export default function Shell() {
   const tools = (
     <div className="topbar-tools">
       <div ref={toolsRef} className="lg-capsule">
-        <Link to="/coach" className="btn ask-coach"><Sparkles size={15} aria-hidden /> {t('shell.askCoach')}</Link>
         <PrivacyButton /><FxCalc /><NotificationBell />
         {center && (
           <Link to="/calendar" className="status-line" title={syncText}>
@@ -273,7 +275,8 @@ export default function Shell() {
         <NavLink to="/tracker" className={`tab ${current?.id === 'budget' ? 'active' : ''}`}><PieChart size={18} aria-hidden />{t('nav.budget')}</NavLink>
         <NavLink to="/more" className={`tab ${!['home', 'activity', 'budget'].includes(current?.id ?? '') && loc.pathname !== '/limits' ? 'active' : ''}`}><Menu size={18} aria-hidden />{t('tabbar.more')}</NavLink>
       </nav>
-      {note && <Toast message={note} onDone={() => setNote(null)} />}
+      {note && !undoOffer && <Toast message={note} onDone={() => setNote(null)} />}
+      {undoOffer && <Toast key={undoOffer.n} message={undoOffer.message} action={t('common.undo')} onAction={() => void undoOffer.undo()} onDone={() => setUndoOffer(null)} />}
       <CommandPalette pages={ALL_PAGES} />
       <GuidedTour />
       <button ref={fabRef} className="fab fab-mobile lg-tint" aria-label={t('shell.quickAddAria')} onClick={() => qa.open()}><Plus size={28} strokeWidth={2.2} /></button>

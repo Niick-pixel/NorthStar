@@ -12,7 +12,7 @@
 @keyframes ns-row { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
 @keyframes ns-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-:root { --ease-out: cubic-bezier(.16, 1, .3, 1); --ease-pop: cubic-bezier(.34, 1.4, .64, 1); }
+:root { --ease-out: cubic-bezier(.16, 1, .3, 1); --ease-pop: cubic-bezier(.2, .9, .3, 1) /* v0.65: no overshoot */; }
 
 /* Pages, their cards, titles, tabs, list rows and bars appear at once (v0.53): entrances on every page and tab
    change made switching feel slow, faded the section tabs (glass) in and out, and re-drew the glass on each
@@ -42,7 +42,7 @@ details[open] > :not(summary) { animation: ns-slide-down calc(.35s * var(--motio
 
 /* Buttons and chips answer a press. */
 .chip, .num-link { transition: transform calc(.18s * var(--motion, 1)) var(--ease-pop), background-color calc(.2s * var(--motion, 1)), color calc(.2s * var(--motion, 1)), box-shadow calc(.2s * var(--motion, 1)); }
-.chip:active { transform: scale(.96); }
+.chip:active { filter: brightness(.94); }
 .btn-primary:hover:not(:disabled) { box-shadow: 0 2px 4px rgb(var(--accent) / .3), 0 8px 18px -8px rgb(var(--accent) / .6); }
 .num-link:hover { transform: translateY(-1px); }
 

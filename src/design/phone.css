@@ -33,7 +33,7 @@
   .shell, .shell[data-layout] { grid-template-columns: minmax(0, 1fr) !important; }
   /* The top bar keeps only the name, the bell and Settings; sections live in the bottom bar. */
   .topnav { display: flex !important; justify-content: space-between; align-items: center; gap: 8px; }
-  .topnav .top-sections, .topbar-tools .ask-coach, .topbar-tools .btn-ink, .topbar-tools .fx-btn { display: none !important; }
+  .topnav .top-sections, .topbar-tools .btn-ink, .topbar-tools .fx-btn { display: none !important; }
   .topnav .topbar-tools { margin-left: auto; }
   .search-pill, .section-tabs .key-hint { display: none !important; }
   .tabbar { gap: 2px; }

@@ -1,3 +1,4 @@
+import { ItemMenu } from '../../design/components/ItemMenu';
 /**
  * My reports (v0.40): dashboards of report cards you arrange, and a builder for your own reports —
  * what to measure (living costs, income, net), how to split it (category, group, place, account,
@@ -5,7 +6,7 @@
  * Everything is saved in synced preferences.
  */
 import { useMemo, useState } from 'react';
-import { ArrowDown, ArrowUp, Copy, Maximize2, Pencil, Plus, Trash2, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Copy, Maximize2, Pencil, Plus, X } from 'lucide-react';
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, LabelList, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { usePref } from '../../app/prefs';
 import { Glass, Segmented } from '../../design/components';
@@ -115,8 +116,7 @@ export default function MyReports() {
                 {saved.map((r) => (
                   <div key={r.id} className="rq-saved-row">
                     <span className="nm"><b>{r.name}</b><span className="small faint">{MEASURES.find((m) => m.value === r.measure)?.label} by {SPLITS.find((s) => s.value === r.split)?.label.toLowerCase()} · {RANGE_LABEL[r.range.preset]}{r.filters.length ? ` · ${r.filters.length} filter${r.filters.length > 1 ? 's' : ''}` : ''}</span></span>
-                    <button className="icon-btn" aria-label={`Edit ${r.name}`} title="Edit" onClick={() => setEditing(r)}><Pencil size={14} /></button>
-                    <button className="icon-btn" aria-label={`Delete ${r.name}`} title="Delete" onClick={() => { if (window.confirm(`Delete the report “${r.name}”? It is also removed from any dashboard that shows it.`)) deleteSpec(r.id); }}><Trash2 size={14} /></button>
+                    <ItemMenu name={r.name} onEdit={() => setEditing(r)} onRemove={() => { if (window.confirm(`Remove the report “${r.name}”? It is also removed from any dashboard that shows it.`)) deleteSpec(r.id); }} />
                   </div>
                 ))}
               </div>

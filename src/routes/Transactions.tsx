@@ -57,6 +57,8 @@ export default function Transactions() {
   const kinds = params.get('kind') ? [params.get('kind')!] : kindsSaved;
   const setKind = (k: string) => setKinds(k ? [k] : []);
   const [accs, setAccs] = usePersisted<string[]>('tx.accs', []);
+  // ?account=<id> (from the search box): show that account's movements.
+  useEffect(() => { const a = params.get('account'); if (!a) return; setAccs([a]); const next = new URLSearchParams(params); next.delete('account'); setParams(next, { replace: true }); }, [params]); // eslint-disable-line react-hooks/exhaustive-deps
   const [groups, setGroups] = usePersisted<string[]>('tx.groups', []);
   const [catSaved, setCat] = usePersisted('tx.cat', '');
   const pCat = params.get('cat');

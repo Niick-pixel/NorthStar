@@ -1,3 +1,4 @@
+import { ItemMenu } from '../design/components/ItemMenu';
 /**
  * Her money: one clear number per person you owe, the full history behind it, and the three things that
  * change it. Never spending, never income (rule book type "person").
@@ -144,9 +145,8 @@ export function PersonInline({ p, onEdit, onDelete }: { p: PersonSummary; onEdit
       <div className="card-row-sub small">
         <span className="muted">owe {formatMoney(p.owed, 'CRC')} · started at {formatMoney(p.debt.originalAmount, 'CRC')}{p.received ? ` · she gave +${formatMoney(p.received, 'CRC')}` : ''} · {p.debt.annualRateBps ? `${(p.debt.annualRateBps / 100).toFixed(1)}% a year` : 'no interest'}{lastPaid ? ` · paid ${formatDateCR(lastPaid.tx.date).slice(0, 5)}` : ''}</span>
         <span style={{ display: 'flex', gap: 6 }}>
-          <button className="btn btn-sm btn-ghost" onClick={onEdit}>Edit</button>
-          <button className="btn btn-sm btn-ghost" onClick={onDelete}>Delete</button>
           <GlassBtn className="btn btn-sm" onClick={() => qa.open(undefined, 'person', undefined, { personDir: 'paid', debtId: p.debt.id })}>Pay</GlassBtn>
+          <ItemMenu name={p.debt.creditor} onEdit={onEdit} onRemove={onDelete} />
         </span>
       </div>
       <div className="person-recent">

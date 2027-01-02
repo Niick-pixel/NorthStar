@@ -192,9 +192,7 @@
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), inset 0 -1px 0 rgb(0 0 0 / .18), 0 6px 14px -10px rgb(var(--shadow-rgb) / .5);
 }
 /* Liquid press: buttons swell a little under the pointer and squeeze when pressed. */
-:root[data-backdrop="glass"] .btn { transition: transform calc(.42s * var(--motion, 1)) cubic-bezier(.34, 1.56, .64, 1), background-color .2s, box-shadow .2s; }
-:root[data-backdrop="glass"] .btn:not(:disabled):hover { transform: scale(1.035); }
-:root[data-backdrop="glass"] .btn:not(:disabled):active { transform: scale(.955); transition-duration: calc(.12s * var(--motion, 1)); }
+:root[data-backdrop="glass"] .btn { transition: transform calc(.42s * var(--motion, 1)) cubic-bezier(.2, .9, .3, 1), background-color .2s, box-shadow .2s; }
 
 /* ── Selection pills: a bright glass bubble that glides (GlassPill), the label stays dark ── */
 :root[data-backdrop="glass"] :is(.section-tab-pill, .seg-pill, .nav-pill) {
@@ -219,10 +217,10 @@
 .wall-picker { display: flex; flex-wrap: wrap; gap: 10px; }
 .wall-swatch { display: grid; justify-items: center; gap: 6px; padding: 6px; border: 0; background: none; border-radius: 14px; color: var(--text-dim); font: 600 11.5px var(--font-sans); cursor: pointer; }
 .wall-swatch.on { color: var(--text); }
-.wall-thumb { width: 64px; height: 42px; border-radius: 10px; box-shadow: inset 0 0 0 1px rgb(var(--shadow-rgb) / .12); transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s; }
+.wall-thumb { width: 64px; height: 42px; border-radius: 10px; box-shadow: inset 0 0 0 1px rgb(var(--shadow-rgb) / .12); transition: transform .3s cubic-bezier(.2, .9, .3, 1), box-shadow .2s; }
 .wall-thumb { position: relative; overflow: hidden; }
 .wall-prev { position: absolute; left: 0; top: 0; width: 1600px; height: 1000px; transform: scale(.04); transform-origin: 0 0; }
-.wall-swatch:hover .wall-thumb { transform: scale(1.06); }
+.wall-swatch:hover .wall-thumb { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wall-swatch.on .wall-thumb { box-shadow: 0 0 0 2px var(--bg-raised), 0 0 0 4px var(--ink); }
 
 /* Sidebar: the active section is the same glass lens. */

@@ -89,3 +89,41 @@ test('ten years of history: Transactions draws months as you scroll', async ({ p
   expect(await months.count()).toBeLessThan(deep);
   expect(errors).toEqual([]);
 });
+
+test('the selection pill always lands on the chosen option (fast and slow clicks)', async ({ page }) => {
+  await openSeeded(page);
+  const check = async (row: string) => {
+    await expect.poll(() => page.evaluate((sel) => {
+      const r = document.querySelector(sel)!;
+      const t = r.querySelector('.lq-thumb, .lg-thumb')!.getBoundingClientRect();
+      const a = r.querySelector('[data-lq][aria-current="page"], [data-lq].active, [data-lq][aria-selected="true"]')!.getBoundingClientRect();
+      return Math.max(Math.abs(t.left - a.left), Math.abs(t.width - a.width));
+    }, row), { timeout: 3000 }).toBeLessThanOrEqual(1);
+  };
+  for (const row of ['.icon-nav', '.section-tabs']) {
+    await page.goto('/transactions');
+    const items = page.locator(`${row} [data-lq]`);
+    const n = await items.count();
+    for (let k = 0; k < 5; k++) await items.nth((k * 2 + 1) % n).click(); // quick clicks while the pill is still moving
+    await check(row);
+    await items.nth(0).click();
+    await check(row);
+  }
+});
+
+test('a big buy can be found from the search box, and removed with Undo', async ({ page }) => {
+  const errors = await openSeeded(page);
+  await page.evaluate((mod) => import(mod).then(({ db }) => db.goals.put({ id: 'bb-e2e', name: 'Fictional espresso machine', currency: 'CRC', target: 250_000_00, archived: false, bigBuy: true, createdAt: 1, updatedAt: 1 })), '/src/db/db.ts');
+  await page.keyboard.press('Control+k');
+  await page.getByRole('combobox').fill('espresso');
+  await page.getByRole('option', { name: /Fictional espresso machine/ }).click();
+  await expect(page).toHaveURL(/\/big-buys$/);
+  await expect(page.getByRole('dialog', { name: 'Edit big buy' })).toBeVisible(); // its edit window opened
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'More for Fictional espresso machine' }).click();
+  await page.getByRole('menuitem', { name: 'Remove' }).click();
+  await expect(page.getByRole('heading', { name: 'Fictional espresso machine' })).toHaveCount(0);
+  await page.getByRole('status').getByRole('button', { name: /Undo/ }).click();
+  await expect(page.getByRole('heading', { name: 'Fictional espresso machine' })).toBeVisible();
+  expect(errors).toEqual([]);
+});
